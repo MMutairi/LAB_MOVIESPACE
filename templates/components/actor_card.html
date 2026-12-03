@@ -1,0 +1,179 @@
+{% url 'actors:actor_detail' actor.pk as actor_detail_url %}
+
+<article class="actor-card">
+
+    <!-- Actor Avatar -->
+
+    <div class="actor-card-media">
+
+        {% if actor.avatar %}
+
+            <img
+                src="{{ actor.avatar.url }}"
+                alt="{{ actor.name }}"
+                class="actor-card-avatar"
+                loading="lazy">
+
+        {% else %}
+
+            <div class="actor-card-placeholder">
+
+                <i class="bi bi-person"></i>
+
+                <span>No Avatar Available</span>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Award Badge -->
+
+        {% if actor.award_wins %}
+
+            <div class="actor-card-award-badge">
+
+                <i class="bi bi-trophy-fill"></i>
+
+                {{ actor.award_wins }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Hover Overlay -->
+
+        {% if actor_detail_url %}
+
+            <a
+                href="{{ actor_detail_url }}"
+                class="actor-card-overlay"
+                aria-label="View {{ actor.name }}">
+
+                <span class="actor-card-view">
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </span>
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Actor Information -->
+
+    <div class="actor-card-body">
+
+        <h3 class="actor-card-name">
+
+            {% if actor_detail_url %}
+
+                <a href="{{ actor_detail_url }}">
+
+                    {{ actor.name }}
+
+                </a>
+
+            {% else %}
+
+                {{ actor.name }}
+
+            {% endif %}
+
+        </h3>
+
+
+        {% if actor.profession %}
+
+            <div class="actor-card-profession">
+
+                {{ actor.profession }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Nationality -->
+
+        <div class="actor-card-nationality">
+
+            <i class="bi bi-globe2"></i>
+
+            {{ actor.nationality }}
+
+        </div>
+
+
+        <!-- Career Statistics -->
+
+        <div class="actor-card-stats">
+
+            <div class="actor-card-stat">
+
+                <i class="bi bi-film"></i>
+
+                <strong>
+                    {{ actor.movie_count|default:"0" }}
+                </strong>
+
+                <span>Movies</span>
+
+            </div>
+
+
+            <div class="actor-card-stat">
+
+                <i class="bi bi-trophy-fill"></i>
+
+                <strong>
+                    {{ actor.award_wins|default:"0" }}
+                </strong>
+
+                <span>Wins</span>
+
+            </div>
+
+
+            <div class="actor-card-stat">
+
+                <i class="bi bi-award"></i>
+
+                <strong>
+                    {{ actor.nomination_count|default:"0" }}
+                </strong>
+
+                <span>Nominations</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card Footer -->
+
+        {% if actor_detail_url %}
+
+            <div class="actor-card-footer">
+
+                <a
+                    href="{{ actor_detail_url }}"
+                    class="actor-card-link">
+
+                    View Profile
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</article>

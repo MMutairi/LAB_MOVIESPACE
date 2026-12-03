@@ -1,0 +1,36 @@
+<section class="home-stats"
+         aria-label="MovieSpace statistics">
+
+    <div class="container">
+
+        <div class="row g-3 stagger-animation">
+
+            <div class="col-6 col-lg-3">
+
+                {% include 'components/stat_card.html' with icon="bi-film" value=stats.total_movies label="Movies" only %}
+
+            </div>
+
+            <div class="col-6 col-lg-3">
+
+                {% include 'components/stat_card.html' with icon="bi-people-fill" value=stats.total_actors label="Actors" only %}
+
+            </div>
+
+            <div class="col-6 col-lg-3">
+
+                {% include 'components/stat_card.html' with icon="bi-star-fill" value=stats.total_reviews label="Reviews" only %}
+
+            </div>
+
+            <div class="col-6 col-lg-3">
+
+                {% include 'components/stat_card.html' with icon="bi-trophy-fill" value=stats.total_awards label="Awards Won" only %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

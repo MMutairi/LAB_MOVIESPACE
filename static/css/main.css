@@ -1124,7 +1124,6 @@ textarea.form-control {
 
 }
 
-
 /* ==========================================
    SHARED CATEGORY BADGES
    ========================================== */
@@ -1156,4 +1155,1081 @@ textarea.form-control {
     color: var(--text-muted);
     background-color: transparent;
     transform: none;
+}
+/* ==========================================
+   MOVIE CARD
+   ========================================== */
+
+.movie-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* Movie Poster */
+
+.movie-card-media {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 2 / 3;
+
+    overflow: hidden;
+
+    background-color: var(--surface-secondary);
+}
+
+.movie-card-poster {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.movie-card:hover .movie-card-poster {
+    transform: scale(1.07);
+}
+
+
+/* Poster Placeholder */
+
+.movie-card-placeholder {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--text-muted);
+}
+
+.movie-card-placeholder i {
+    font-size: 3rem;
+}
+
+.movie-card-placeholder span {
+    font-size: 0.85rem;
+}
+
+
+/* Age Rating */
+
+.movie-card-age {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* Hover Overlay */
+
+.movie-card-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .movie-card-overlay,
+.movie-card-overlay:focus-visible {
+    opacity: 1;
+}
+
+.movie-card-play {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+
+    border-radius: 50%;
+
+    font-size: 1.4rem;
+
+    transform: scale(0.8);
+
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover .movie-card-play,
+.movie-card-overlay:focus-visible .movie-card-play {
+    transform: scale(1);
+}
+
+
+/* Movie Information */
+
+.movie-card-body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 12px;
+
+    padding: 18px;
+}
+
+
+/* Rating */
+
+.movie-card-rating {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 0.8rem;
+}
+
+.movie-card-review-count {
+    color: var(--text-muted);
+
+    font-size: 0.75rem;
+}
+
+
+/* Movie Title */
+
+.movie-card-title {
+    margin: 0;
+
+    color: var(--text-main);
+
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.movie-card-title a {
+    color: inherit;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.movie-card-title a:hover {
+    color: var(--primary);
+}
+
+
+/* Movie Metadata */
+
+.movie-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 14px;
+
+    color: var(--text-muted);
+
+    font-size: 0.8rem;
+}
+
+.movie-card-meta span {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+/* Categories */
+
+.movie-card-categories {
+    display: flex;
+
+    flex-wrap: wrap;
+}
+
+.movie-card-categories .category-badge {
+    font-size: 0.7rem;
+}
+
+
+/* Director */
+
+.movie-card-director {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--text-muted);
+
+    font-size: 0.8rem;
+}
+
+
+/* Awards */
+
+.movie-card-awards {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--primary);
+
+    font-size: 0.8rem;
+}
+
+
+/* Card Footer */
+
+.movie-card-footer {
+    margin-top: auto;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.movie-card-link {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: var(--primary);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.movie-card-link i {
+    transition: transform 0.2s ease;
+}
+
+.movie-card-link:hover {
+    color: var(--primary-hover);
+}
+
+.movie-card-link:hover i {
+    transform: translateX(4px);
+}
+
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+
+    .movie-card-body {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .movie-card-title {
+        font-size: 1rem;
+    }
+
+    .movie-card-meta {
+        gap: 8px;
+        font-size: 0.75rem;
+    }
+
+    .movie-card-play {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .movie-card,
+    .movie-card-poster,
+    .movie-card-overlay,
+    .movie-card-play,
+    .movie-card-link i {
+        transition: none;
+    }
+
+    .movie-card:hover,
+    .movie-card:hover .movie-card-poster,
+    .movie-card:hover .movie-card-play,
+    .movie-card-link:hover i {
+        transform: none;
+    }
+
+}
+
+/* ==========================================
+   ACTOR CARD
+   ========================================== */
+
+.actor-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.actor-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* Actor Avatar */
+
+.actor-card-media {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    background-color: var(--surface-secondary);
+}
+
+.actor-card-avatar {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+
+    transition: transform 0.6s ease;
+}
+
+.actor-card:hover .actor-card-avatar {
+    transform: scale(1.07);
+}
+
+
+/* Avatar Placeholder */
+
+.actor-card-placeholder {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--text-muted);
+}
+
+.actor-card-placeholder i {
+    font-size: 3rem;
+}
+
+.actor-card-placeholder span {
+    font-size: 0.85rem;
+}
+
+
+/* Award Badge */
+
+.actor-card-award-badge {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+
+    border-radius: var(--radius-sm);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    pointer-events: none;
+}
+
+
+/* Hover Overlay */
+
+.actor-card-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+.actor-card:hover .actor-card-overlay,
+.actor-card-overlay:focus-visible {
+    opacity: 1;
+}
+
+.actor-card-view {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+
+    border-radius: 50%;
+
+    font-size: 1.4rem;
+
+    transform: scale(0.8);
+
+    transition: transform 0.3s ease;
+}
+
+.actor-card:hover .actor-card-view,
+.actor-card-overlay:focus-visible .actor-card-view {
+    transform: scale(1);
+}
+
+
+/* Actor Information */
+
+.actor-card-body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 12px;
+
+    padding: 20px;
+}
+
+.actor-card-name {
+    margin: 0;
+
+    color: var(--text-main);
+
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.actor-card-name a {
+    color: inherit;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.actor-card-name a:hover {
+    color: var(--primary);
+}
+
+.actor-card-profession {
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+}
+
+.actor-card-nationality {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+}
+
+
+/* Career Statistics */
+
+.actor-card-stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin-top: auto;
+    padding: 16px 0;
+
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.actor-card-stat {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 6px;
+
+    text-align: center;
+}
+
+.actor-card-stat i {
+    color: var(--primary);
+
+    font-size: 1.1rem;
+}
+
+.actor-card-stat strong {
+    color: var(--text-main);
+
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.actor-card-stat span {
+    color: var(--text-muted);
+
+    font-size: 0.7rem;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Footer */
+
+.actor-card-footer {
+    padding-top: 4px;
+}
+
+.actor-card-link {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: var(--primary);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.actor-card-link i {
+    transition: transform 0.2s ease;
+}
+
+.actor-card-link:hover {
+    color: var(--primary-hover);
+}
+
+.actor-card-link:hover i {
+    transform: translateX(4px);
+}
+
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+
+    .actor-card-body {
+        padding: 12px;
+
+        gap: 10px;
+    }
+
+    .actor-card-name {
+        font-size: 1rem;
+    }
+
+    .actor-card-profession,
+    .actor-card-nationality {
+        font-size: 0.75rem;
+    }
+
+    .actor-card-stat strong {
+        font-size: 1rem;
+    }
+
+    .actor-card-stat span {
+        font-size: 0.65rem;
+    }
+
+    .actor-card-view {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .actor-card,
+    .actor-card-avatar,
+    .actor-card-overlay,
+    .actor-card-view,
+    .actor-card-link i {
+        transition: none;
+    }
+
+    .actor-card:hover,
+    .actor-card:hover .actor-card-avatar,
+    .actor-card:hover .actor-card-view,
+    .actor-card-link:hover i {
+        transform: none;
+    }
+
+}
+/* ==========================================
+   SHARED RATING STARS
+   ========================================== */
+
+.rating-stars {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--primary);
+
+    font-size: 0.95rem;
+}
+
+
+/* ==========================================
+   REVIEW CARD
+   ========================================== */
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    gap: 16px;
+    padding: 22px;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* Review Header */
+
+.review-card-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.review-card-avatar {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background-color: var(--primary-soft);
+    color: var(--primary);
+
+    border-radius: 50%;
+
+    font-size: 1.25rem;
+}
+
+.review-card-user {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.review-card-username {
+    margin: 0 0 4px;
+
+    color: var(--text-main);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.review-card-date {
+    color: var(--text-muted);
+
+    font-size: 0.75rem;
+}
+
+.review-card-header .rating-badge {
+    flex-shrink: 0;
+
+    white-space: nowrap;
+}
+
+
+/* Review Content */
+
+.review-card-content {
+    flex: 1;
+}
+
+.review-card-content > i {
+    color: var(--primary);
+
+    font-size: 2rem;
+
+    opacity: 0.7;
+}
+
+.review-card-content p {
+    margin: 0;
+
+    color: var(--text-main);
+
+    font-size: 0.9rem;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* Review Footer */
+
+.review-card-footer {
+    margin-top: auto;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.review-card-movie {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--primary);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.review-card-movie span {
+    flex: 1;
+
+    overflow-wrap: anywhere;
+}
+
+.review-card-movie i {
+    flex-shrink: 0;
+}
+
+a.review-card-movie:hover {
+    color: var(--primary-hover);
+}
+
+.review-card-movie .bi-arrow-right {
+    transition: transform 0.2s ease;
+}
+
+a.review-card-movie:hover .bi-arrow-right {
+    transform: translateX(4px);
+}
+
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+
+    .review-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .review-card-avatar {
+        width: 40px;
+        height: 40px;
+
+        font-size: 1rem;
+    }
+
+    .review-card-username {
+        font-size: 0.8rem;
+    }
+
+    .review-card-content p {
+        font-size: 0.85rem;
+    }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .review-card,
+    .review-card-movie .bi-arrow-right {
+        transition: none;
+    }
+
+    .review-card:hover,
+    a.review-card-movie:hover .bi-arrow-right {
+        transform: none;
+    }
+
+}
+/* ==========================================
+   SHARED SECTION HEADING
+   ========================================== */
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.section-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.section-eyebrow {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading .section-title {
+    margin: 0 0 12px;
+
+    color: var(--text-main);
+
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+}
+
+.section-description {
+    max-width: 650px;
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.section-heading-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   SHARED STATISTICS CARD
+   ========================================== */
+
+.stat-card {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+    padding: 22px;
+
+    height: 100%;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--shadow);
+}
+
+.stat-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+
+    background-color: var(--primary-soft);
+    color: var(--primary);
+
+    border-radius: var(--radius-md);
+
+    font-size: 1.4rem;
+}
+
+.stat-card-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 4px;
+}
+
+.stat-card-value {
+    color: var(--text-main);
+
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.stat-card-label {
+    color: var(--text-muted);
+
+    font-size: 0.8rem;
 }

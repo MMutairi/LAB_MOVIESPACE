@@ -419,3 +419,22 @@
     }
 
 }
+/* ==========================================
+   CINEMATIC BACKGROUND ANIMATION
+   ========================================== */
+
+@keyframes cinematicZoom {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+
+}
+
+.animate-cinematic-zoom {
+    animation: cinematicZoom 4s ease-out both;
+}

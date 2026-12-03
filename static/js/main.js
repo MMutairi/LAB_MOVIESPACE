@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initializeTooltips();
     initializeBackToTop();
     initializeLoadingButtons();
+    initializeScrollReveal();
 
 });
 
@@ -258,6 +259,64 @@ function initializeLoadingButtons() {
             });
 
         });
+
+    });
+
+}
+
+
+// SCROLL REVEAL ANIMATIONS
+
+function initializeScrollReveal() {
+
+    const elements = document.querySelectorAll(
+        "[data-reveal]"
+    );
+
+    if (!elements.length) {
+        return;
+    }
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+        reducedMotion ||
+        !("IntersectionObserver" in window)
+    ) {
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+
+        function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                entry.target.classList.add(
+                    "animate-fade-up"
+                );
+
+                observer.unobserve(entry.target);
+
+            });
+
+        },
+
+        {
+            threshold: 0.05,
+        }
+
+    );
+
+    elements.forEach(function (element) {
+
+        observer.observe(element);
 
     });
 

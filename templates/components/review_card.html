@@ -1,0 +1,101 @@
+{% url 'movies:movie_detail' review.movie.pk as movie_detail_url %}
+
+<article class="review-card">
+
+    <!-- Review Header -->
+
+    <div class="review-card-header">
+
+        <div class="review-card-avatar">
+
+            <i class="bi bi-person-fill"></i>
+
+        </div>
+
+        <div class="review-card-user">
+
+            <h3 class="review-card-username">
+
+                MovieSpace Visitor
+
+            </h3>
+
+            <time
+                class="review-card-date"
+                datetime="{{ review.created_at|date:'c' }}">
+
+                {{ review.created_at|date:"F j, Y" }}
+
+            </time>
+
+        </div>
+
+        <span class="rating-badge">
+
+            {{ review.score }} / 5
+
+        </span>
+
+    </div>
+
+
+    <!-- Star Rating -->
+
+    {% include 'components/rating_stars.html' with score=review.score only %}
+
+
+    <!-- Review Content -->
+
+    <div class="review-card-content">
+
+        <i class="bi bi-quote"
+           aria-hidden="true"></i>
+
+        <p>
+            {{ review.text }}
+        </p>
+
+    </div>
+
+
+    <!-- Movie Information -->
+
+    {% if show_movie %}
+
+        <div class="review-card-footer">
+
+            {% if movie_detail_url %}
+
+                <a
+                    href="{{ movie_detail_url }}"
+                    class="review-card-movie">
+
+                    <i class="bi bi-film"></i>
+
+                    <span>
+                        {{ review.movie.title }}
+                    </span>
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            {% else %}
+
+                <div class="review-card-movie">
+
+                    <i class="bi bi-film"></i>
+
+                    <span>
+                        {{ review.movie.title }}
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</article>

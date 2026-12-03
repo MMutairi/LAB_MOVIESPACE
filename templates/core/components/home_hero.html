@@ -1,0 +1,188 @@
+{% url 'movies:movie_list' as movies_url %}
+{% url 'management:dashboard' as management_url %}
+
+<section class="home-hero">
+
+    <!-- Hero Background -->
+
+    <div class="home-hero-background">
+
+        {% if featured_movie.featured_image %}
+
+            <img
+                src="{{ featured_movie.featured_image.url }}"
+                alt=""
+                class="home-hero-background-image animate-cinematic-zoom"
+                fetchpriority="high">
+
+        {% endif %}
+
+    </div>
+
+    <div class="home-hero-overlay"></div>
+
+
+    <!-- Hero Content -->
+
+    <div class="container">
+
+        <div class="home-hero-content">
+
+            {% if featured_movie %}
+
+                {% url 'movies:movie_detail' featured_movie.pk as featured_url %}
+
+                <div class="hero-eyebrow">
+
+                    <i class="bi bi-stars"></i>
+
+                    Featured Movie
+
+                </div>
+
+                <h1 class="home-hero-title">
+
+                    {{ featured_movie.title }}
+
+                </h1>
+
+
+                <div class="home-hero-meta">
+
+                    <span>
+
+                        <i class="bi bi-calendar3"></i>
+
+                        {{ featured_movie.release_year }}
+
+                    </span>
+
+                    <span>
+
+                        <i class="bi bi-clock"></i>
+
+                        {{ featured_movie.duration }} min
+
+                    </span>
+
+                    <span class="age-rating">
+
+                        {{ featured_movie.get_age_rating_display }}
+
+                    </span>
+
+                    {% if featured_movie.review_count %}
+
+                        <span class="rating-badge">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {{ featured_movie.average_score|floatformat:1 }} / 5
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                {% include 'components/category_badges.html' with categories=featured_movie.categories.all only %}
+
+
+                <p class="home-hero-description">
+
+                    {{ featured_movie.description|truncatewords:45 }}
+
+                </p>
+
+
+                <div class="home-hero-director">
+
+                    Directed by
+
+                    <strong>
+                        {{ featured_movie.director }}
+                    </strong>
+
+                </div>
+
+
+                <div class="home-hero-actions">
+
+                    {% if featured_url %}
+
+                        <a href="{{ featured_url }}"
+                           class="btn-gold">
+
+                            <i class="bi bi-play-circle"></i>
+
+                            Explore Movie
+
+                        </a>
+
+                    {% endif %}
+
+                    {% if movies_url %}
+
+                        <a href="{{ movies_url }}"
+                           class="btn-outline-gold">
+
+                            Browse Movies
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <div class="hero-eyebrow">
+
+                    <i class="bi bi-stars"></i>
+
+                    Your Universe of Cinema
+
+                </div>
+
+                <h1 class="home-hero-title">
+
+                    Discover the World of
+
+                    <span class="text-gold">
+                        Cinema.
+                    </span>
+
+                </h1>
+
+                <p class="home-hero-description">
+
+                    Explore extraordinary movies,
+                    discover talented actors and
+                    share your cinematic experiences
+                    with MovieSpace.
+
+                </p>
+
+                {% if management_url %}
+
+                    <a href="{{ management_url }}"
+                       class="btn-gold">
+
+                        <i class="bi bi-plus-circle"></i>
+
+                        Build Your Collection
+
+                    </a>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>

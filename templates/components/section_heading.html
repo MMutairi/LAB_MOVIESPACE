@@ -1,0 +1,40 @@
+<div class="section-heading" data-reveal>
+
+    <div class="section-heading-content">
+
+        {% if eyebrow %}
+
+            <span class="section-eyebrow">
+                {{ eyebrow }}
+            </span>
+
+        {% endif %}
+
+        <h2 class="section-title">
+            {{ title }}
+        </h2>
+
+        {% if description %}
+
+            <p class="section-description">
+                {{ description }}
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    {% if link_url %}
+
+        <a href="{{ link_url }}"
+           class="btn-outline-gold section-heading-link">
+
+            {{ link_text }}
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    {% endif %}
+
+</div>

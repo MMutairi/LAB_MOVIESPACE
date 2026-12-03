@@ -1,0 +1,206 @@
+{% url 'movies:movie_detail' movie.pk as movie_detail_url %}
+
+<article class="movie-card">
+
+    <!-- Movie Poster -->
+
+    <div class="movie-card-media">
+
+        {% if movie.featured_image %}
+
+            <img
+                src="{{ movie.featured_image.url }}"
+                alt="{{ movie.title }} poster"
+                class="movie-card-poster"
+                loading="lazy">
+
+        {% else %}
+
+            <div class="movie-card-placeholder">
+
+                <i class="bi bi-film"></i>
+
+                <span>No Poster Available</span>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Age Rating -->
+
+        <div class="movie-card-age">
+
+            <span class="age-rating">
+
+                {{ movie.get_age_rating_display }}
+
+            </span>
+
+        </div>
+
+
+        <!-- Hover Overlay -->
+
+        {% if movie_detail_url %}
+
+            <a
+                href="{{ movie_detail_url }}"
+                class="movie-card-overlay"
+                aria-label="View {{ movie.title }}">
+
+                <span class="movie-card-play">
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </span>
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Movie Information -->
+
+    <div class="movie-card-body">
+
+        <!-- Visitor Rating -->
+
+        <div class="movie-card-rating">
+
+            {% if movie.review_count %}
+
+                <span class="rating-badge">
+
+                    <i class="bi bi-star-fill"></i>
+
+                    {{ movie.average_score|floatformat:1 }} / 5
+
+                </span>
+
+                <span class="movie-card-review-count">
+
+                    ({{ movie.review_count }})
+
+                </span>
+
+            {% else %}
+
+                <span class="text-muted">
+
+                    <i class="bi bi-star"></i>
+
+                    Not rated
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Movie Title -->
+
+        <h3 class="movie-card-title">
+
+            {% if movie_detail_url %}
+
+                <a href="{{ movie_detail_url }}">
+
+                    {{ movie.title }}
+
+                </a>
+
+            {% else %}
+
+                {{ movie.title }}
+
+            {% endif %}
+
+        </h3>
+
+
+        <!-- Movie Metadata -->
+
+        <div class="movie-card-meta">
+
+            <span>
+
+                <i class="bi bi-calendar3"></i>
+
+                {{ movie.release_year }}
+
+            </span>
+
+            <span>
+
+                <i class="bi bi-clock"></i>
+
+                {{ movie.duration }} min
+
+            </span>
+
+        </div>
+
+
+        <!-- Movie Categories -->
+
+        <div class="movie-card-categories">
+
+            {% include 'components/category_badges.html' with categories=movie.categories.all only %}
+
+        </div>
+
+
+        <!-- Director -->
+
+        <div class="movie-card-director">
+
+            <i class="bi bi-person-video3"></i>
+
+            {{ movie.director }}
+
+        </div>
+
+
+        <!-- Awards -->
+
+        {% if movie.awards_won %}
+
+            <div class="movie-card-awards">
+
+                <i class="bi bi-trophy-fill"></i>
+
+                {{ movie.awards_won }}
+                Award{{ movie.awards_won|pluralize }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Card Footer -->
+
+        {% if movie_detail_url %}
+
+            <div class="movie-card-footer">
+
+                <a
+                    href="{{ movie_detail_url }}"
+                    class="movie-card-link">
+
+                    View Details
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</article>
