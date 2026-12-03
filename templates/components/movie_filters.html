@@ -1,0 +1,302 @@
+<aside class="filter-panel">
+
+    <!-- Filter Header -->
+
+    <div class="filter-panel-header">
+
+        <h2 class="filter-panel-title">
+
+            <i class="bi bi-sliders"></i>
+
+            Filter Movies
+
+        </h2>
+
+        <a href="{% url 'movies:movie_list' %}"
+           class="filter-reset-link">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+
+            Reset
+
+        </a>
+
+    </div>
+
+
+    <form
+        method="GET"
+        action="{% url 'movies:movie_list' %}"
+        class="movie-filter-form">
+
+
+        <!-- Search -->
+
+        <div class="filter-group">
+
+            {% include 'components/search_field.html' with label="Search Movies" placeholder="Title or director..." query=query only %}
+
+        </div>
+
+
+        <!-- Categories -->
+
+        <fieldset class="filter-group">
+
+            <legend class="filter-label">
+
+                <i class="bi bi-grid"></i>
+
+                Categories
+
+            </legend>
+
+            <div class="filter-category-list">
+
+                {% for category in categories %}
+
+                    <label class="filter-category-option">
+
+                        <input
+                            type="checkbox"
+                            name="category"
+                            value="{{ category.slug }}"
+
+                            {% if category.slug in selected_categories %}
+                                checked
+                            {% endif %}
+                        >
+
+                        <span>
+
+                            {{ category.name }}
+
+                        </span>
+
+                    </label>
+
+                {% empty %}
+
+                    <p class="text-muted">
+
+                        No categories available.
+
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="form-text">
+
+                Select one or more categories.
+
+            </div>
+
+        </fieldset>
+
+
+        <!-- Age Rating -->
+
+        <div class="filter-group">
+
+            <label for="ageRatingFilter"
+                   class="filter-label">
+
+                <i class="bi bi-shield-check"></i>
+
+                Age Rating
+
+            </label>
+
+            <select
+                name="age_rating"
+                id="ageRatingFilter"
+                class="form-select">
+
+                <option value="">
+
+                    All Ratings
+
+                </option>
+
+                {% for value, label in age_ratings %}
+
+                    <option
+                        value="{{ value }}"
+
+                        {% if selected_age_rating == value %}
+                            selected
+                        {% endif %}
+                    >
+
+                        {{ label }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Release Year -->
+
+        <div class="filter-group">
+
+            <label for="releaseYearFilter"
+                   class="filter-label">
+
+                <i class="bi bi-calendar3"></i>
+
+                Release Year
+
+            </label>
+
+            <select
+                name="year"
+                id="releaseYearFilter"
+                class="form-select">
+
+                <option value="">
+
+                    All Years
+
+                </option>
+
+                {% for year in release_years %}
+
+                    <option
+                        value="{{ year }}"
+
+                        {% if selected_year == year|stringformat:"s" %}
+                            selected
+                        {% endif %}
+                    >
+
+                        {{ year }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Sorting -->
+
+        <div class="filter-group">
+
+            <label for="movieSortFilter"
+                   class="filter-label">
+
+                <i class="bi bi-sort-down"></i>
+
+                Sort By
+
+            </label>
+
+            <select
+                name="sort"
+                id="movieSortFilter"
+                class="form-select">
+
+                <option value="newest"
+                    {% if selected_sort == "newest" %}
+                        selected
+                    {% endif %}>
+
+                    Newest Release
+
+                </option>
+
+                <option value="oldest"
+                    {% if selected_sort == "oldest" %}
+                        selected
+                    {% endif %}>
+
+                    Oldest Release
+
+                </option>
+
+                <option value="rating"
+                    {% if selected_sort == "rating" %}
+                        selected
+                    {% endif %}>
+
+                    Highest Rated
+
+                </option>
+
+                <option value="popular"
+                    {% if selected_sort == "popular" %}
+                        selected
+                    {% endif %}>
+
+                    Most Popular
+
+                </option>
+
+                <option value="title_asc"
+                    {% if selected_sort == "title_asc" %}
+                        selected
+                    {% endif %}>
+
+                    Title (A–Z)
+
+                </option>
+
+                <option value="title_desc"
+                    {% if selected_sort == "title_desc" %}
+                        selected
+                    {% endif %}>
+
+                    Title (Z–A)
+
+                </option>
+
+                <option value="recently_added"
+                    {% if selected_sort == "recently_added" %}
+                        selected
+                    {% endif %}>
+
+                    Recently Added
+
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Filter Actions -->
+
+        <div class="filter-actions">
+
+            <button
+                type="submit"
+                class="btn-gold w-100">
+
+                <i class="bi bi-funnel-fill"></i>
+
+                Apply Filters
+
+            </button>
+
+            <a href="{% url 'movies:movie_list' %}"
+               class="btn-outline-gold w-100">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+
+                Clear All Filters
+
+            </a>
+
+        </div>
+
+    </form>
+
+</aside>

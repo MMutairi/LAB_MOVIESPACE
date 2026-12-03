@@ -1,0 +1,31 @@
+.movies-catalog .movie-grid > * {
+    flex: 0 0 auto;
+
+    width: calc(100% / 3);
+}
+
+.movies-catalog .movie-card {
+    height: 100%;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 767.98px) {
+
+    .movies-catalog .movie-grid > * {
+        width: 50%;
+    }
+
+}
+
+
+@media (max-width: 359.98px) {
+
+    .movies-catalog .movie-grid > * {
+        width: 100%;
+    }
+
+}

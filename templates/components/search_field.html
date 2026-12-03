@@ -1,0 +1,30 @@
+<div class="search-field">
+
+    <label for="searchQuery"
+           class="form-label">
+
+        {{ label|default:"Search" }}
+
+    </label>
+
+    <div class="input-group">
+
+        <span class="input-group-text">
+
+            <i class="bi bi-search"
+               aria-hidden="true"></i>
+
+        </span>
+
+        <input
+            type="search"
+            name="q"
+            id="searchQuery"
+            class="form-control"
+            placeholder="{{ placeholder|default:'Search...' }}"
+            value="{{ query }}"
+            autocomplete="off">
+
+    </div>
+
+</div>
