@@ -1,0 +1,23 @@
+<div class="{{ preview_class }}"
+     id="{{ preview_id }}">
+
+    {% if image %}
+
+        <img
+            src="{{ image.url }}"
+            alt="{{ image_alt }}"
+            class="{{ image_class }}">
+
+    {% else %}
+
+        <div class="{{ placeholder_class }}">
+
+            <i class="bi {{ preview_icon }}"></i>
+
+            <span>{{ preview_label }}</span>
+
+        </div>
+
+    {% endif %}
+
+</div>

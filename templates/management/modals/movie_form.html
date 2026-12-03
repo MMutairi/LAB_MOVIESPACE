@@ -1,0 +1,297 @@
+{% extends 'management/modals/base_modal.html' %}
+
+
+{% block modal_icon %}bi-film{% endblock %}
+
+
+{% block modal_title %}
+
+    {% if is_edit %}
+
+        Edit Movie
+
+    {% else %}
+
+        Add New Movie
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_subtitle %}
+
+    {% if is_edit %}
+
+        Update movie information, cast and media.
+
+    {% else %}
+
+        Add a new movie to your MovieSpace collection.
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_submit_label %}
+
+    {% if is_edit %}
+
+        Save Changes
+
+    {% else %}
+
+        Add Movie
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_form_content %}
+    <section class="modal-form-section"
+             id="movieBasicSection"
+             data-modal-section="basic">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-info-circle"></i>
+
+            Basic Information
+
+        </h3>
+
+
+        <div class="row g-3">
+
+            <div class="col-12">
+
+                {% include 'components/form_field.html' with field=form.title %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.director %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.release_year %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.category %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.age_rating %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.duration %}
+
+            </div>
+
+
+            <div class="col-12">
+
+                {% include 'components/form_field.html' with field=form.description %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="modal-form-section"
+             id="movieAwardsSection"
+             data-modal-section="awards">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-trophy"></i>
+
+            Awards and Achievements
+
+        </h3>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.awards_won %}
+
+            </div>
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.award_nominations %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="modal-form-section"
+             id="movieMediaSection"
+             data-modal-section="media">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-image"></i>
+
+            Poster and Trailer
+
+        </h3>
+
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <div class="movie-poster-preview"
+                     id="moviePosterPreview">
+
+
+                    {% if is_edit and movie.featured_image %}
+
+                        <img
+                            src="{{ movie.featured_image.url }}"
+                            alt="{{ movie.title }} poster"
+                            class="poster-preview-image">
+
+                    {% else %}
+
+                        <div class="poster-preview-placeholder">
+
+                            <i class="bi bi-image"></i>
+
+                            <span>Poster Preview</span>
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-8">
+
+                <div class="mb-3">
+
+                    {% include 'components/form_field.html' with field=form.featured_image %}
+
+                </div>
+
+                <div class="form-text mb-4">
+
+                    Upload a high-quality portrait poster.
+                    Recommended aspect ratio: 2:3.
+
+                </div>
+
+
+                {% include 'components/form_field.html' with field=form.trailer_url %}
+
+                <div class="form-text">
+
+                    Enter the URL of the movie trailer.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="modal-form-section"
+             id="movieCastSection"
+             data-modal-section="cast">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-people"></i>
+
+            Cast Members
+
+        </h3>
+
+        <p class="modal-section-description">
+
+            Select actors and assign their character
+            names in this movie.
+
+        </p>
+
+
+        {% include 'management/modals/cast_formset.html' %}
+
+
+    </section>
+
+
+{% endblock %}
+
+
+{% block modal_extra_content %}
+
+    <section class="modal-form-section"
+             id="movieGallerySection"
+             data-modal-section="gallery">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-images"></i>
+
+            Gallery Images
+
+        </h3>
+
+
+        {% if is_edit %}
+
+            {% include 'management/modals/gallery_form.html' %}
+
+        {% else %}
+
+            <div class="gallery-unavailable">
+
+                <i class="bi bi-info-circle"></i>
+
+                <p>
+
+                    Save the movie first to enable
+                    gallery image uploads.
+
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+    </section>
+
+{% endblock %}

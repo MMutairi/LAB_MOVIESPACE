@@ -85,7 +85,8 @@ class Movie(models.Model):
         return f"{self.title} ({self.release_year})"
 
     class Meta:
-        ordering = ["-release_year", "title", "id"]  # noqa: RUF012
+        ordering = ["-release_year", "title", "id"]
+    gallery_images = None  # noqa: RUF012
 
 
 class Cast(models.Model):

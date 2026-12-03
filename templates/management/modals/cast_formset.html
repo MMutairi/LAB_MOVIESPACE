@@ -1,0 +1,93 @@
+<div class="cast-management"
+     id="castManagement">
+
+
+    {{ cast_formset.management_form }}
+    {% if cast_formset.non_form_errors %}
+
+        <div class="alert alert-danger"
+             role="alert">
+
+            <div class="fw-semibold mb-2">
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                Please correct the cast information.
+
+            </div>
+
+            {% for error in cast_formset.non_form_errors %}
+
+                <div>{{ error }}</div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="cast-toolbar">
+
+        <div class="cast-toolbar-info">
+
+            <span class="text-muted">
+
+                Add actors and their character names.
+
+            </span>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="btn-outline-gold js-add-cast"
+            id="addCastButton">
+
+            <i class="bi bi-plus-lg"></i>
+
+            Add Cast Member
+
+        </button>
+
+    </div>
+
+
+    <div class="cast-rows"
+         id="castRows">
+
+        {% for cast_form in cast_formset %}
+
+            {% include 'management/modals/cast_row.html' with cast_form=cast_form only %}
+
+        {% endfor %}
+
+    </div>
+
+
+    <template id="emptyCastTemplate">
+
+        {% include 'management/modals/cast_row.html' with cast_form=cast_formset.empty_form only %}
+
+    </template>
+
+
+    <div class="cast-help mt-3">
+
+        <i class="bi bi-info-circle text-gold"></i>
+
+        <span class="text-muted">
+
+            Cast changes will be saved together with
+            the movie when you click Save.
+
+            Actors must already exist in the Actors
+            Management section.
+
+        </span>
+
+    </div>
+
+
+</div>

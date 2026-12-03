@@ -1,0 +1,140 @@
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+
+            <!--BRAND INFORMATION-->
+
+            <div class="col-lg-5">
+
+                {% include 'components/brand_logo.html' %}
+
+                <p class="footer-tagline">
+
+                    Discover. Explore. Review.
+
+                </p>
+
+                <p class="footer-description">
+
+                    MovieSpace is your destination for
+                    discovering extraordinary movies,
+                    exploring legendary actors and
+                    sharing your passion for cinema.
+
+                </p>
+
+            </div>
+
+
+            <!--QUICK NAVIGATION-->
+
+            <div class="col-6 col-lg-3">
+
+                <h3 class="footer-title">
+
+                    Explore
+
+                </h3>
+
+                <ul class="footer-links">
+
+                    {% include 'components/navigation_link.html' with route_name='core:home' namespace='core' link_icon='bi-house-door' link_label='Home' %}
+
+                    {% include 'components/navigation_link.html' with route_name='movies:movie_list' namespace='movies' link_icon='bi-film' link_label='Movies' %}
+
+                    {% include 'components/navigation_link.html' with route_name='actors:actor_list' namespace='actors' link_icon='bi-people' link_label='Actors' %}
+
+                    {% include 'components/navigation_link.html' with route_name='management:dashboard' namespace='management' link_icon='bi-grid' link_label='Manage' %}
+
+                </ul>
+
+            </div>
+
+
+            <!--ABOUT THE PROJECT-->
+
+            <div class="col-6 col-lg-4">
+
+                <h3 class="footer-title">
+
+                    About MovieSpace
+
+                </h3>
+
+                <ul class="footer-links">
+
+                    <li>
+
+                        <span>
+
+                            <i class="bi bi-code-slash"></i>
+
+                            Built with Django
+
+                        </span>
+
+                    </li>
+
+                    <li>
+
+                        <span>
+
+                            <i class="bi bi-database"></i>
+
+                            Powered by SQLite
+
+                        </span>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://github.com/MMutairi/LAB_MOVIESPACE"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            <i class="bi bi-github"></i>
+
+                            GitHub Repository
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!--FOOTER BOTTOM-->
+
+        <div class="footer-bottom">
+
+            <p>
+
+                &copy; {% now "Y" %} MovieSpace.
+                All rights reserved.
+
+            </p>
+
+            <p>
+
+                Made with
+
+                <i class="bi bi-heart-fill text-gold"></i>
+
+                for movie enthusiasts.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>

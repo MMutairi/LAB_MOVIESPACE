@@ -1,0 +1,557 @@
+/* ==========================================
+    LARGE DESKTOP
+   ========================================== */
+
+@media (min-width: 1400px) {
+
+    .container {
+        max-width: 1320px;
+    }
+
+    .section-title {
+        font-size: 2.75rem;
+    }
+
+}
+
+/* ==========================================
+    DESKTOP AND LAPTOP
+   ========================================== */
+
+@media (max-width: 1199.98px) {
+
+    :root {
+        --section-spacing: 65px;
+    }
+
+    .site-navbar .nav-link {
+        padding: 10px 12px;
+        margin: 0 3px;
+    }
+
+    .section-header {
+        margin-bottom: 30px;
+    }
+
+    .space-card-body {
+        padding: 16px;
+    }
+
+}
+
+/* ==========================================
+    TABLETS
+   ========================================== */
+
+@media (max-width: 991.98px) {
+
+    :root {
+        --navbar-height: 70px;
+        --section-spacing: 55px;
+    }
+
+
+    /* Navigation */
+
+    .brand-logo {
+        font-size: 1.6rem;
+    }
+
+    .site-navbar .navbar-collapse {
+        margin-top: 15px;
+        padding: 15px 0;
+
+        border-top: 1px solid var(--border-color);
+    }
+
+    .site-navbar .nav-link {
+        padding: 12px 15px;
+        margin: 4px 0;
+    }
+
+    .navbar-actions {
+        margin-top: 15px;
+        padding-top: 15px;
+
+        border-top: 1px solid var(--border-color);
+    }
+
+
+    /* Sections */
+
+    .section-header {
+        margin-bottom: 25px;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+
+    /* Filters */
+
+    .filter-panel {
+        padding: 20px;
+    }
+
+
+    /* Tables */
+
+    .table thead th,
+    .table tbody td {
+        padding: 12px 14px;
+    }
+
+
+    /* Footer */
+
+    .site-footer {
+        padding-top: 45px;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+}
+
+/* ==========================================
+    MOBILE DEVICES
+   ========================================== */
+
+@media (max-width: 767.98px) {
+
+    :root {
+        --navbar-height: 65px;
+        --section-spacing: 40px;
+    }
+
+
+    /* Global */
+
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+
+    /* Navigation */
+
+    .brand-logo {
+        font-size: 1.5rem;
+    }
+
+    .brand-logo i {
+        font-size: 1.4rem;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+
+    /* Sections */
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .section-header {
+        margin-bottom: 22px;
+    }
+
+    .eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 1.5px;
+    }
+
+
+    /* Buttons */
+
+    .btn-gold,
+    .btn-outline-gold {
+        padding: 10px 18px;
+        font-size: 0.85rem;
+    }
+
+
+    /* Cards */
+
+    .space-card {
+        border-radius: var(--radius-md);
+    }
+
+    .space-card-body {
+        padding: 14px;
+    }
+
+    .space-card-title {
+        font-size: 1rem;
+    }
+
+    .space-card-text {
+        font-size: 0.8rem;
+    }
+
+
+    /* Forms */
+
+    .form-control,
+    .form-select {
+        min-height: 44px;
+        font-size: 16px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+
+    /* Filter Panel */
+
+    .filter-panel {
+        padding: 18px;
+        margin-bottom: 25px;
+    }
+
+
+    /* Modals */
+
+    .modal-content {
+        border-radius: var(--radius-lg);
+    }
+
+    .modal-header {
+        padding: 18px;
+    }
+
+    .modal-title {
+        font-size: 1.2rem;
+    }
+
+    .modal-body {
+        padding: 18px;
+    }
+
+    .modal-footer {
+        padding: 15px 18px;
+    }
+
+
+    /* Notifications */
+
+    .notification-container {
+        top: calc(var(--navbar-height) + 15px);
+        right: 15px;
+        left: 15px;
+
+        width: auto;
+        max-width: none;
+    }
+
+
+    /* Pagination */
+
+    .pagination {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .pagination .page-link {
+        min-width: 36px;
+        height: 36px;
+
+        font-size: 0.8rem;
+    }
+
+
+    /* Empty States */
+
+    .empty-state {
+        padding: 40px 20px;
+    }
+
+    .empty-state-icon {
+        font-size: 2.5rem;
+    }
+
+
+    /* Footer */
+
+    .site-footer {
+        padding-top: 40px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+
+        gap: 10px;
+
+        margin-top: 30px;
+        padding: 20px 0;
+    }
+
+    .footer-title {
+        margin-bottom: 15px;
+    }
+
+}
+
+/* ==========================================
+    SMALL MOBILE DEVICES
+   ========================================== */
+
+@media (max-width: 575.98px) {
+
+    :root {
+        --navbar-height: 60px;
+        --section-spacing: 35px;
+    }
+
+
+    /* Global */
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+
+    /* Navigation */
+
+    .brand-logo {
+        font-size: 1.4rem;
+    }
+
+    .brand-logo i {
+        font-size: 1.3rem;
+        margin-right: 5px;
+    }
+
+    .site-navbar .navbar-toggler {
+        padding: 6px 10px;
+    }
+
+
+    /* Sections */
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.8rem;
+    }
+
+
+    /* Cards */
+
+    .space-card-body {
+        padding: 10px;
+    }
+
+    .space-card-title {
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+    }
+
+    .space-card-text {
+        font-size: 0.75rem;
+    }
+
+
+    /* Ratings and Badges */
+
+    .rating-badge {
+        font-size: 0.7rem;
+        padding: 4px 7px;
+    }
+
+    .category-badge {
+        font-size: 0.65rem;
+        padding: 4px 8px;
+    }
+
+    .age-rating {
+        font-size: 0.65rem;
+        padding: 3px 6px;
+    }
+
+
+    /* Filters */
+
+    .filter-panel {
+        padding: 15px;
+    }
+
+
+    /* Modals */
+
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 15px;
+    }
+
+    .modal-footer {
+        flex-wrap: wrap;
+    }
+
+    .modal-footer .btn {
+        flex: 1;
+    }
+
+
+    /* Tables */
+
+    .table thead th,
+    .table tbody td {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+
+    .table-thumbnail {
+        width: 35px;
+        height: 48px;
+    }
+
+    .table-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .btn-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+
+    /* Notifications */
+
+    .notification-container {
+        top: calc(var(--navbar-height) + 10px);
+        right: 10px;
+        left: 10px;
+    }
+
+    .notification-alert {
+        padding: 14px 40px 14px 14px;
+    }
+
+    .notification-icon {
+        font-size: 1.2rem;
+    }
+
+    .notification-title {
+        font-size: 0.85rem;
+    }
+
+    .notification-text {
+        font-size: 0.8rem;
+    }
+
+
+    /* Footer */
+
+    .site-footer {
+        padding-top: 30px;
+    }
+
+    .footer-title {
+        font-size: 1rem;
+    }
+
+    .footer-description,
+    .footer-links a,
+    .footer-links span {
+        font-size: 0.8rem;
+    }
+
+    .footer-bottom p {
+        font-size: 0.75rem;
+    }
+
+}
+
+/* ==========================================
+    EXTRA SMALL DEVICES
+   ========================================== */
+
+@media (max-width: 359.98px) {
+
+    .brand-logo {
+        font-size: 1.2rem;
+    }
+
+    .brand-logo i {
+        font-size: 1.1rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .space-card-body {
+        padding: 8px;
+    }
+
+    .space-card-title {
+        font-size: 0.85rem;
+    }
+
+    .btn-gold,
+    .btn-outline-gold {
+        padding: 9px 14px;
+        font-size: 0.8rem;
+    }
+
+}
+
+/* ==========================================
+    TOUCH SCREEN DEVICES
+   ========================================== */
+
+@media (pointer: coarse) {
+
+    .btn-icon,
+    .theme-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .site-navbar .nav-link {
+        min-height: 44px;
+    }
+
+    .pagination .page-link {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+}
+
+/* ==========================================
+    RESPONSIVE MEDIA
+   ========================================== */
+
+img,
+video {
+    max-width: 100%;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}

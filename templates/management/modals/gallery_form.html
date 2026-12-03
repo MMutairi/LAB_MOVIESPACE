@@ -1,0 +1,165 @@
+<div class="gallery-management"
+     id="galleryManagement"
+     data-movie-id="{{ movie.pk }}">
+
+
+    <form
+        id="galleryUploadForm"
+        class="js-gallery-form"
+        method="POST"
+        action="{% url 'management:gallery_add' movie.pk %}"
+        enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+
+        <div class="gallery-upload-area">
+
+            <div class="gallery-upload-icon">
+
+                <i class="bi bi-cloud-arrow-up"></i>
+
+            </div>
+
+            <h4>Upload Gallery Images</h4>
+
+            <p>
+
+                Select one or more images to add
+                to this movie's gallery.
+
+            </p>
+
+
+            <input
+                type="file"
+                name="images"
+                id="galleryImagesInput"
+                class="visually-hidden"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                required>
+
+
+            <label
+                for="galleryImagesInput"
+                class="btn-outline-gold">
+
+                <i class="bi bi-folder2-open"></i>
+
+                Choose Images
+
+            </label>
+
+
+            <div class="form-text mt-3">
+
+                Recommended formats: JPG, PNG and WebP.
+
+            </div>
+
+        </div>
+
+
+        <div id="galleryPreviewSection"
+             class="gallery-preview-section mt-4"
+             hidden>
+
+            <div class="gallery-preview-header">
+
+                <h4>Selected Images</h4>
+
+                <span
+                    id="gallerySelectedCount"
+                    class="text-muted">
+
+                    0 images selected
+
+                </span>
+
+            </div>
+
+
+            <div
+                id="galleryPreviewContainer"
+                class="gallery-preview-grid">
+
+            </div>
+
+
+            <div class="gallery-upload-actions mt-3">
+
+                <button
+                    type="button"
+                    id="clearGallerySelection"
+                    class="btn-outline-gold">
+
+                    <i class="bi bi-x-lg"></i>
+
+                    Clear Selection
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    id="uploadGalleryButton"
+                    class="btn-gold">
+
+                    <i class="bi bi-cloud-arrow-up"></i>
+
+                    Upload Images
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="galleryUploadErrors"
+            class="mt-3"
+            role="alert"
+            hidden>
+
+        </div>
+
+    </form>
+
+
+    <div class="existing-gallery">
+
+        <div class="gallery-header">
+
+            <h4>
+
+                <i class="bi bi-images text-gold"></i>
+
+                Existing Gallery
+
+            </h4>
+
+            <span
+                id="galleryImageCount"
+                class="text-muted">
+
+                {{ gallery_images|length }}
+
+                image{{ gallery_images|length|pluralize }}
+
+            </span>
+
+        </div>
+
+
+        <div id="galleryItemsContainer">
+
+            {% include 'management/modals/gallery_items.html' %}
+
+        </div>
+
+    </div>
+
+
+</div>

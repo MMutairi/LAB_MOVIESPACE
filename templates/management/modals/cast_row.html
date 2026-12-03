@@ -1,0 +1,86 @@
+<div class="cast-row"
+     data-cast-row>
+
+
+    <div class="cast-row-header">
+
+        <span class="cast-row-title">
+
+            <i class="bi bi-person-fill"></i>
+
+            Cast Member
+
+        </span>
+
+        <button
+            type="button"
+            class="btn-icon btn-icon-danger js-remove-cast"
+            title="Remove cast member"
+            aria-label="Remove cast member">
+
+            <i class="bi bi-trash3"></i>
+
+        </button>
+
+    </div>
+
+
+    {% for hidden in cast_form.hidden_fields %}
+
+        {{ hidden }}
+
+        {% if hidden.errors %}
+
+            <div class="alert alert-danger">
+
+                {{ hidden.errors }}
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+
+    <div hidden>
+
+        {{ cast_form.DELETE }}
+
+    </div>
+
+
+    {% if cast_form.non_field_errors %}
+
+        <div class="alert alert-danger"
+             role="alert">
+
+            {% for error in cast_form.non_field_errors %}
+
+                <div>{{ error }}</div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+
+            {% include 'components/form_field.html' with field=cast_form.actor %}
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            {% include 'components/form_field.html' with field=cast_form.character_name %}
+
+        </div>
+
+    </div>
+
+
+</div>

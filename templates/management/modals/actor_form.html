@@ -1,0 +1,202 @@
+{% extends 'management/modals/base_modal.html' %}
+
+
+{% block modal_icon %}bi-person-fill{% endblock %}
+
+
+{% block modal_title %}
+
+    {% if is_edit %}
+
+        Edit Actor
+
+    {% else %}
+
+        Add New Actor
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_subtitle %}
+
+    {% if is_edit %}
+
+        Update actor profile and personal information.
+
+    {% else %}
+
+        Add a new actor to your MovieSpace collection.
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_submit_label %}
+
+    {% if is_edit %}
+
+        Save Changes
+
+    {% else %}
+
+        Add Actor
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_form_content %}
+
+
+    <section class="modal-form-section"
+             id="actorProfileSection"
+             data-modal-section="profile">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-person-circle"></i>
+
+            Profile Information
+
+        </h3>
+
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                {% include 'components/image_preview.html' with image=original_avatar image_alt=actor.name preview_class='actor-avatar-preview' preview_id='actorAvatarPreview' image_class='avatar-preview-image' placeholder_class='avatar-preview-placeholder' preview_icon='bi-person-fill' preview_label='Avatar Preview' only %}
+            </div>
+
+
+            <div class="col-md-8">
+
+                <div class="mb-3">
+
+                    {% include 'components/form_field.html' with field=form.name %}
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    {% include 'components/form_field.html' with field=form.full_name %}
+
+                </div>
+
+
+                {% include 'components/form_field.html' with field=form.avatar %}
+
+
+                <div class="form-text">
+
+                    Upload a high-quality portrait photograph.
+
+                    Recommended aspect ratio: 1:1.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="modal-form-section"
+             id="actorPersonalSection"
+             data-modal-section="personal">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-info-circle"></i>
+
+            Personal Information
+
+        </h3>
+
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.date_of_birth %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.date_of_death %}
+
+                <div class="form-text">
+
+                    Leave empty if the actor is alive.
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.nationality %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.birthplace %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.gender %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.profession %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="modal-form-section"
+             id="actorBiographySection"
+             data-modal-section="biography">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-book"></i>
+
+            Biography
+
+        </h3>
+
+
+        <p class="modal-section-description">
+
+            Provide information about the actor's life,
+            career and achievements.
+
+        </p>
+
+
+        {% include 'components/form_field.html' with field=form.bio %}
+
+    </section>
+
+
+{% endblock %}

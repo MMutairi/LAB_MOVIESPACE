@@ -1,0 +1,114 @@
+{% if table.records %}
+
+    <div class="table-container">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover management-table">
+
+                <thead>
+
+                    <tr>
+
+                        {% block table_header %}
+                        {% endblock %}
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% block table_body %}
+                    {% endblock %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="management-table-footer">
+
+        <span class="text-muted">
+
+            Showing {{ table.records|length }}
+
+            {{ table.singular }}{{ table.records|length|pluralize }}
+
+        </span>
+
+    </div>
+
+
+{% else %}
+
+
+    <div class="empty-state">
+
+        <div class="empty-state-icon">
+
+            <i class="bi {{ table.icon }}"></i>
+
+        </div>
+
+
+        {% if query %}
+
+            <h3>No {{ table.plural }} found</h3>
+
+            <p>
+
+                No {{ table.plural }} match your
+                search for "{{ query }}".
+
+                {{ table.search_hint }}
+
+            </p>
+
+            <a
+                href="{% url 'management:dashboard' %}"
+                class="btn-outline-gold js-clear-search">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+
+                Clear Search
+
+            </a>
+
+
+        {% else %}
+
+            <h3>No {{ table.plural }} available</h3>
+
+            <p>
+
+                Your {{ table.singular }} collection is
+                currently empty.
+
+                Add your first {{ table.singular }}
+                to get started.
+
+            </p>
+
+            <button
+                type="button"
+                class="btn-gold js-open-modal"
+                data-url="{% url table.add_url %}">
+
+                <i class="bi bi-plus-lg"></i>
+
+                Add First {{ table.singular|title }}
+
+            </button>
+
+        {% endif %}
+
+    </div>
+
+
+{% endif %}

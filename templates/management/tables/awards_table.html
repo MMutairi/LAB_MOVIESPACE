@@ -1,0 +1,220 @@
+{% extends 'management/tables/base_table.html' %}
+
+
+{% block table_header %}
+
+    <th scope="col">Award</th>
+    <th scope="col">Actor</th>
+    <th scope="col">Movie</th>
+    <th scope="col">Category</th>
+    <th scope="col">Year</th>
+    <th scope="col">Result</th>
+    <th scope="col">Actions</th>
+
+{% endblock %}
+
+
+{% block table_body %}
+
+    {% for award in table.records %}
+
+        <tr data-award-id="{{ award.pk }}">
+
+
+            <td>
+
+                <div class="table-award-info">
+
+                    <div class="table-award-icon">
+
+                        <i class="bi bi-trophy-fill"></i>
+
+                    </div>
+
+                    <div class="table-item-details">
+
+                        <div class="table-item-title">
+
+                            {{ award.award_name }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <div class="table-actor-info">
+
+                    {% if award.actor.avatar %}
+
+                        <img
+                            src="{{ award.actor.avatar.url }}"
+                            alt="{{ award.actor.name }}"
+                            class="table-avatar"
+                            loading="lazy">
+
+                    {% else %}
+
+                        <div class="table-avatar-placeholder">
+
+                            <i class="bi bi-person-fill"></i>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="table-item-details">
+
+                        {% url 'actors:actor_detail' award.actor.pk as actor_detail_url %}
+
+                        {% if actor_detail_url %}
+
+                            <a
+                                href="{{ actor_detail_url }}"
+                                class="table-item-title">
+
+                                {{ award.actor.name }}
+
+                            </a>
+
+                        {% else %}
+
+                            <div class="table-item-title">
+
+                                {{ award.actor.name }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                {% if award.movie %}
+
+                    {% url 'movies:movie_detail' award.movie.pk as movie_detail_url %}
+
+                    {% if movie_detail_url %}
+
+                        <a href="{{ movie_detail_url }}">
+
+                            {{ award.movie.title }}
+
+                        </a>
+
+                    {% else %}
+
+                        {{ award.movie.title }}
+
+                    {% endif %}
+
+                {% else %}
+
+                    <span class="text-muted">
+
+                        Not associated
+
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <td>
+
+                <span class="category-badge">
+
+                    {{ award.category }}
+
+                </span>
+
+            </td>
+
+
+            <td>
+
+                {{ award.year }}
+
+            </td>
+
+
+            <td>
+
+                {% if award.result == "won" %}
+
+                    <span class="award-result award-result-won">
+
+                        <i class="bi bi-trophy-fill"></i>
+
+                        {{ award.get_result_display }}
+
+                    </span>
+
+                {% else %}
+
+                    <span class="award-result award-result-nominated">
+
+                        <i class="bi bi-award"></i>
+
+                        {{ award.get_result_display }}
+
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <td>
+
+                <div class="table-actions">
+
+
+                    <button
+                        type="button"
+                        class="btn-icon js-open-modal"
+                        data-url="{% url 'management:award_edit' award.pk %}"
+                        title="Edit award"
+                        aria-label="Edit {{ award.award_name }}">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn-icon btn-icon-danger js-delete"
+                        data-url="{% url 'management:award_delete' award.pk %}"
+                        data-name="{{ award.award_name }} — {{ award.actor.name }}"
+                        data-type="award"
+                        title="Delete award"
+                        aria-label="Delete {{ award.award_name }}">
+
+                        <i class="bi bi-trash3"></i>
+
+                    </button>
+
+
+                </div>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+{% endblock %}

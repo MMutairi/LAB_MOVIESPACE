@@ -1,0 +1,156 @@
+<div class="modal-header">
+
+    <div class="modal-heading">
+
+        <h2 class="modal-title"
+            id="managementModalTitle">
+
+            <i class="bi {% block modal_icon %}bi-pencil-square{% endblock %}"></i>
+
+            {% block modal_title %}
+                Management Form
+            {% endblock %}
+
+        </h2>
+
+        <p class="modal-subtitle">
+
+            {% block modal_subtitle %}
+                Complete the required information.
+            {% endblock %}
+
+        </p>
+
+    </div>
+
+
+    <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="modal"
+        aria-label="Close">
+
+    </button>
+
+</div>
+
+
+<div class="modal-body">
+    <form
+        id="managementForm"
+        class="js-management-form"
+        method="POST"
+        action="{{ request.path }}"
+        enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+
+        {% for hidden in form.hidden_fields %}
+
+            {{ hidden }}
+
+            {% if hidden.errors %}
+
+                <div class="alert alert-danger">
+
+                    {{ hidden.errors }}
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if form.non_field_errors %}
+
+            <div class="alert alert-danger"
+                 role="alert">
+
+                <div class="fw-semibold mb-2">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    Please correct the following errors:
+
+                </div>
+
+                {% for error in form.non_field_errors %}
+
+                    <div>{{ error }}</div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        {% block modal_form_content %}
+
+            <div class="row g-3">
+
+                {% for field in form.visible_fields %}
+
+                    <div class="col-12">
+
+                        {% include 'components/form_field.html' with field=field %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endblock %}
+
+    </form>
+
+
+    {% block modal_extra_content %}
+    {% endblock %}
+
+
+</div>
+
+
+<div class="modal-footer">
+
+    <button
+        type="button"
+        class="btn-outline-gold"
+        data-bs-dismiss="modal">
+
+        <i class="bi bi-x-lg"></i>
+
+        Cancel
+
+    </button>
+
+
+    <button
+        type="submit"
+        form="managementForm"
+        class="btn-gold"
+        id="managementSubmitButton">
+
+        <i class="bi bi-check-lg"></i>
+
+        {% block modal_submit_label %}
+
+            {% if is_edit %}
+
+                Save Changes
+
+            {% else %}
+
+                Save
+
+            {% endif %}
+
+        {% endblock %}
+
+    </button>
+
+</div>

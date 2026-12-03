@@ -1,0 +1,507 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}
+    Management Dashboard | MovieSpace
+{% endblock %}
+
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'css/management.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<section class="management-page section-padding">
+
+    <div class="container">
+
+        <div class="dashboard-header animate-fade-up">
+
+            <div class="eyebrow">
+                <i class="bi bi-grid-fill"></i>
+                MovieSpace Control Center
+            </div>
+
+            <h1 class="dashboard-title">
+                Management Dashboard
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Manage your movies, actors, awards,
+                cast members and gallery images from
+                one central dashboard.
+            </p>
+
+            <div class="gold-divider"></div>
+
+        </div>
+
+
+        <div class="dashboard-stats stagger-animation">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-film"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2 data-stat="total_movies">
+                        {{ stats.total_movies }}
+                    </h2>
+
+                    <p>Total Movies</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2 data-stat="total_actors">
+                        {{ stats.total_actors }}
+                    </h2>
+
+                    <p>Total Actors</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-trophy-fill"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2 data-stat="total_awards">
+                        {{ stats.total_awards }}
+                    </h2>
+
+                    <p>Award Records</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-chat-left-text-fill"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2 data-stat="total_reviews">
+                        {{ stats.total_reviews }}
+                    </h2>
+
+                    <p>Total Reviews</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-images"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2 data-stat="total_images">
+                        {{ stats.total_images }}
+                    </h2>
+
+                    <p>Gallery Images</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="management-panel animate-fade-up delay-200">
+
+
+            <ul class="nav nav-tabs management-tabs"
+                id="managementTabs"
+                role="tablist">
+
+
+                <li class="nav-item" role="presentation">
+
+                    <button
+                        class="nav-link active"
+                        id="movies-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#movies-panel"
+                        type="button"
+                        role="tab"
+                        aria-controls="movies-panel"
+                        aria-selected="true">
+
+                        <i class="bi bi-film"></i>
+
+                        Movies
+
+                        <span class="tab-count"
+                              data-stat="total_movies">
+
+                            {{ stats.total_movies }}
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+
+
+                <li class="nav-item" role="presentation">
+
+                    <button
+                        class="nav-link"
+                        id="actors-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#actors-panel"
+                        type="button"
+                        role="tab"
+                        aria-controls="actors-panel"
+                        aria-selected="false">
+
+                        <i class="bi bi-people"></i>
+
+                        Actors
+
+                        <span class="tab-count"
+                              data-stat="total_actors">
+
+                            {{ stats.total_actors }}
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+
+
+                <li class="nav-item" role="presentation">
+
+                    <button
+                        class="nav-link"
+                        id="awards-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#awards-panel"
+                        type="button"
+                        role="tab"
+                        aria-controls="awards-panel"
+                        aria-selected="false">
+
+                        <i class="bi bi-trophy"></i>
+
+                        Awards
+
+                        <span class="tab-count"
+                              data-stat="total_awards">
+
+                            {{ stats.total_awards }}
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+
+            <div class="management-search">
+
+                <form method="GET"
+                      id="managementSearchForm"
+                      action="{% url 'management:dashboard' %}">
+
+                    <div class="search-wrapper">
+
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="search"
+                            name="q"
+                            id="managementSearch"
+                            class="form-control"
+                            value="{{ query }}"
+                            placeholder="Search movies, actors or awards..."
+                            aria-label="Search management records"
+                            autocomplete="off">
+
+                    </div>
+
+                    <button type="submit" class="btn-gold">
+
+                        <i class="bi bi-search"></i>
+
+                        Search
+
+                    </button>
+
+                    <a href="{% url 'management:dashboard' %}"
+                       id="clearManagementSearch"
+                       class="btn-outline-gold">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+
+                        Reset
+
+                    </a>
+
+                </form>
+
+            </div>
+
+
+            <div class="tab-content"
+                 id="managementTabContent">
+
+
+                <div
+                    class="tab-pane fade show active"
+                    id="movies-panel"
+                    role="tabpanel"
+                    aria-labelledby="movies-tab"
+                    tabindex="0">
+
+                    <div class="management-toolbar">
+
+                        <div>
+
+                            <h2 class="management-section-title">
+
+                                <i class="bi bi-film"></i>
+
+                                Movies Management
+
+                            </h2>
+
+                            <p class="management-section-description">
+
+                                Add, update and delete movies,
+                                cast members and gallery images.
+
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-gold js-open-modal"
+                            data-url="{% url 'management:movie_add' %}">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                            Add Movie
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="moviesTableContainer">
+
+                        {% include 'management/tables/movies_table.html' with table=movie_table %}
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="tab-pane fade"
+                    id="actors-panel"
+                    role="tabpanel"
+                    aria-labelledby="actors-tab"
+                    tabindex="0">
+
+                    <div class="management-toolbar">
+
+                        <div>
+
+                            <h2 class="management-section-title">
+
+                                <i class="bi bi-people"></i>
+
+                                Actors Management
+
+                            </h2>
+
+                            <p class="management-section-description">
+
+                                Manage actor profiles, biographies,
+                                photographs and personal information.
+
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-gold js-open-modal"
+                            data-url="{% url 'management:actor_add' %}">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                            Add Actor
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="actorsTableContainer">
+
+                        {% include 'management/tables/actors_table.html' with table=actor_table %}
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="tab-pane fade"
+                    id="awards-panel"
+                    role="tabpanel"
+                    aria-labelledby="awards-tab"
+                    tabindex="0">
+
+                    <div class="management-toolbar">
+
+                        <div>
+
+                            <h2 class="management-section-title">
+
+                                <i class="bi bi-trophy"></i>
+
+                                Awards Management
+
+                            </h2>
+
+                            <p class="management-section-description">
+
+                                Manage actor awards,
+                                nominations and achievements.
+
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-gold js-open-modal"
+                            data-url="{% url 'management:award_add' %}">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                            Add Award
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="awardsTableContainer">
+
+                        {% include 'management/tables/awards_table.html' with table=award_table %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="modal fade"
+     id="managementModal"
+     tabindex="-1"
+     aria-label="Management form"
+     aria-hidden="true">
+
+    <div class="modal-dialog
+                modal-xl
+                modal-dialog-centered
+                modal-dialog-scrollable">
+
+        <div class="modal-content"
+             id="managementModalContent">
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% include 'management/modals/delete_confirmation.html' %}
+
+
+<div class="notification-container"
+     id="managementNotifications"
+     aria-live="polite"
+     aria-atomic="false">
+
+</div>
+
+
+<div id="managementCsrf" hidden>
+
+    {% csrf_token %}
+
+</div>
+
+<div id="managementConfig"
+     data-dashboard-url="{% url 'management:dashboard' %}"
+     hidden>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+    <script src="{% static 'js/management.js' %}"></script>
+
+{% endblock %}

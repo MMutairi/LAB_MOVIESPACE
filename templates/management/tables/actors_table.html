@@ -1,0 +1,262 @@
+{% extends 'management/tables/base_table.html' %}
+
+
+{% block table_header %}
+
+    <th scope="col">Actor</th>
+    <th scope="col">Nationality</th>
+    <th scope="col">Gender</th>
+    <th scope="col">Age</th>
+    <th scope="col">Profession</th>
+    <th scope="col">Movies</th>
+    <th scope="col">Awards</th>
+    <th scope="col">Actions</th>
+
+{% endblock %}
+
+
+{% block table_body %}
+
+    {% for actor in table.records %}
+
+        <tr data-actor-id="{{ actor.pk }}">
+
+
+            <td>
+
+                <div class="table-actor-info">
+
+                    {% if actor.avatar %}
+
+                        <img
+                            src="{{ actor.avatar.url }}"
+                            alt="{{ actor.name }}"
+                            class="table-avatar"
+                            loading="lazy">
+
+                    {% else %}
+
+                        <div class="table-avatar-placeholder">
+
+                            <i class="bi bi-person-fill"></i>
+
+                        </div>
+
+                    {% endif %}
+
+                    <div class="table-item-details">
+
+                        <div class="table-item-title">
+                            {{ actor.name }}
+                        </div>
+
+                        {% if actor.full_name %}
+
+                            <div class="table-item-subtitle">
+                                {{ actor.full_name }}
+                            </div>
+
+                        {% endif %}
+
+                        {% if actor.date_of_death %}
+
+                            <div class="table-item-subtitle">
+
+                                {{ actor.date_of_birth|date:"Y" }}
+                                –
+                                {{ actor.date_of_death|date:"Y" }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <div>{{ actor.nationality }}</div>
+
+                {% if actor.birthplace %}
+
+                    <div class="table-item-subtitle">
+                        {{ actor.birthplace }}
+                    </div>
+
+                {% endif %}
+
+            </td>
+
+
+            <td>
+
+                {% if actor.gender %}
+
+                    {{ actor.get_gender_display }}
+
+                {% else %}
+
+                    <span class="text-muted">
+                        Not specified
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <td>
+
+                {% if actor.date_of_birth %}
+
+                    <span class="text-nowrap">
+                        {{ actor.age }} years
+                    </span>
+
+                    {% if actor.date_of_death %}
+
+                        <div class="table-item-subtitle">
+                            At death
+                        </div>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <span class="text-muted">Unknown</span>
+
+                {% endif %}
+
+            </td>
+
+
+            <td>
+
+                {% if actor.profession %}
+
+                    <span class="category-badge">
+                        {{ actor.profession }}
+                    </span>
+
+                {% else %}
+
+                    <span class="text-muted">
+                        Not specified
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <td>
+
+                <span class="text-nowrap">
+
+                    <i class="bi bi-film text-gold"></i>
+
+                    {{ actor.movie_count }}
+                    movie{{ actor.movie_count|pluralize }}
+
+                </span>
+
+            </td>
+
+
+            <td>
+
+                <div class="table-awards">
+
+                    <div class="award-wins">
+
+                        <i class="bi bi-trophy-fill text-gold"></i>
+
+                        {{ actor.award_wins }}
+                        win{{ actor.award_wins|pluralize }}
+
+                    </div>
+
+                    <div class="table-item-subtitle">
+
+                        {{ actor.nomination_count }}
+                        total nomination{{ actor.nomination_count|pluralize }}
+
+                    </div>
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <div class="table-actions">
+
+
+                    {% url 'actors:actor_detail' actor.pk as actor_detail_url %}
+
+                    {% if actor_detail_url %}
+
+                        <a
+                            href="{{ actor_detail_url }}"
+                            class="btn-icon"
+                            title="View actor"
+                            aria-label="View {{ actor.name }}">
+
+                            <i class="bi bi-eye"></i>
+
+                        </a>
+
+                    {% endif %}
+
+
+                    <button
+                        type="button"
+                        class="btn-icon js-open-modal"
+                        data-url="{% url 'management:actor_edit' actor.pk %}"
+                        title="Edit actor"
+                        aria-label="Edit {{ actor.name }}">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn-icon js-open-modal"
+                        data-url="{% url 'management:award_add' %}?actor={{ actor.pk }}"
+                        title="Add award"
+                        aria-label="Add award for {{ actor.name }}">
+
+                        <i class="bi bi-trophy"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn-icon btn-icon-danger js-delete"
+                        data-url="{% url 'management:actor_delete' actor.pk %}"
+                        data-name="{{ actor.name }}"
+                        data-type="actor"
+                        title="Delete actor"
+                        aria-label="Delete {{ actor.name }}">
+
+                        <i class="bi bi-trash3"></i>
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+{% endblock %}

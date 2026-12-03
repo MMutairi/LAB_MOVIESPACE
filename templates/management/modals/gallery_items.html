@@ -1,0 +1,73 @@
+{% if gallery_images %}
+
+    <div class="gallery-grid">
+
+        {% for gallery_image in gallery_images %}
+
+            <div class="gallery-item"
+                 data-gallery-id="{{ gallery_image.pk }}">
+
+                <div class="gallery-image-wrapper">
+
+                    <img
+                        src="{{ gallery_image.image.url }}"
+                        alt="{{ movie.title }} gallery image {{ forloop.counter }}"
+                        class="gallery-image"
+                        loading="lazy">
+
+                </div>
+
+
+                <div class="gallery-item-actions">
+
+                    <a
+                        href="{{ gallery_image.image.url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-icon"
+                        title="View full image"
+                        aria-label="View full gallery image">
+
+                        <i class="bi bi-arrows-fullscreen"></i>
+
+                    </a>
+
+
+                    <button
+                        type="button"
+                        class="btn-icon btn-icon-danger js-delete"
+                        data-url="{% url 'management:gallery_delete' gallery_image.pk %}"
+                        data-name="{{ movie.title }} gallery image"
+                        data-type="gallery"
+                        title="Delete image"
+                        aria-label="Delete gallery image {{ forloop.counter }}">
+
+                        <i class="bi bi-trash3"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="gallery-empty-state">
+
+        <i class="bi bi-images"></i>
+
+        <h4>No gallery images</h4>
+
+        <p>
+
+            Upload images to create a gallery for this movie.
+
+        </p>
+
+    </div>
+
+{% endif %}

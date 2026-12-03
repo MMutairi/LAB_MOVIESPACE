@@ -1,0 +1,275 @@
+{% extends 'management/tables/base_table.html' %}
+
+
+{% block table_header %}
+
+    <th scope="col">Movie</th>
+    <th scope="col">Category</th>
+    <th scope="col">Release Year</th>
+    <th scope="col">Age Rating</th>
+    <th scope="col">Duration</th>
+    <th scope="col">Rating</th>
+    <th scope="col">Awards</th>
+    <th scope="col">Media</th>
+    <th scope="col">Actions</th>
+
+{% endblock %}
+
+
+{% block table_body %}
+
+    {% for movie in table.records %}
+
+        <tr data-movie-id="{{ movie.pk }}">
+
+
+            <td>
+
+                <div class="table-movie-info">
+
+                    {% if movie.featured_image %}
+
+                        <img
+                            src="{{ movie.featured_image.url }}"
+                            alt="{{ movie.title }} poster"
+                            class="table-thumbnail"
+                            loading="lazy">
+
+                    {% else %}
+
+                        <div class="table-image-placeholder">
+
+                            <i class="bi bi-film"></i>
+
+                        </div>
+
+                    {% endif %}
+
+                    <div class="table-item-details">
+
+                        <div class="table-item-title">
+                            {{ movie.title }}
+                        </div>
+
+                        <div class="table-item-subtitle">
+                            {{ movie.director }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <span class="category-badge">
+                    {{ movie.get_category_display }}
+                </span>
+
+            </td>
+
+
+            <td>{{ movie.release_year }}</td>
+
+
+            <td>
+
+                <span class="age-rating">
+                    {{ movie.get_age_rating_display }}
+                </span>
+
+            </td>
+
+
+            <td>
+
+                <span class="text-muted text-nowrap">
+                    {{ movie.duration }} min
+                </span>
+
+            </td>
+
+
+            <td>
+
+                {% if movie.review_count %}
+
+                    <div class="table-rating">
+
+                        <span class="rating-badge">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {{ movie.average_score|floatformat:1 }} / 5
+
+                        </span>
+
+                        <div class="table-item-subtitle">
+
+                            {{ movie.review_count }}
+                            review{{ movie.review_count|pluralize }}
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <span class="text-muted">Not rated</span>
+
+                {% endif %}
+
+            </td>
+
+
+            <td>
+
+                <div class="table-awards">
+
+                    <div class="award-wins">
+
+                        <i class="bi bi-trophy-fill text-gold"></i>
+
+                        {{ movie.awards_won }}
+                        win{{ movie.awards_won|pluralize }}
+
+                    </div>
+
+                    <div class="table-item-subtitle">
+
+                        {{ movie.award_nominations }}
+                        nomination{{ movie.award_nominations|pluralize }}
+
+                    </div>
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <div class="table-media-info">
+
+                    <span class="media-indicator"
+                          title="Gallery images">
+
+                        <i class="bi bi-images"></i>
+
+                        {{ movie.gallery_count }}
+
+                    </span>
+
+                    {% if movie.trailer_url %}
+
+                        <span
+                            class="media-indicator media-available"
+                            title="Trailer available">
+
+                            <i class="bi bi-play-circle-fill"></i>
+                            Trailer
+
+                        </span>
+
+                    {% else %}
+
+                        <span
+                            class="media-indicator text-muted"
+                            title="No trailer available">
+
+                            <i class="bi bi-play-circle"></i>
+                            No trailer
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <div class="table-actions">
+
+
+                    {% url 'movies:movie_detail' movie.pk as movie_detail_url %}
+
+                    {% if movie_detail_url %}
+
+                        <a
+                            href="{{ movie_detail_url }}"
+                            class="btn-icon"
+                            title="View movie"
+                            aria-label="View {{ movie.title }}">
+
+                            <i class="bi bi-eye"></i>
+
+                        </a>
+
+                    {% endif %}
+
+
+                    <button
+                        type="button"
+                        class="btn-icon js-open-modal"
+                        data-url="{% url 'management:movie_edit' movie.pk %}"
+                        title="Edit movie"
+                        aria-label="Edit {{ movie.title }}">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn-icon js-open-modal"
+                        data-url="{% url 'management:movie_edit' movie.pk %}"
+                        data-section="cast"
+                        title="Manage cast"
+                        aria-label="Manage cast for {{ movie.title }}">
+
+                        <i class="bi bi-people"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn-icon js-open-modal"
+                        data-url="{% url 'management:movie_edit' movie.pk %}"
+                        data-section="gallery"
+                        title="Manage gallery"
+                        aria-label="Manage gallery for {{ movie.title }}">
+
+                        <i class="bi bi-images"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn-icon btn-icon-danger js-delete"
+                        data-url="{% url 'management:movie_delete' movie.pk %}"
+                        data-name="{{ movie.title }}"
+                        data-type="movie"
+                        title="Delete movie"
+                        aria-label="Delete {{ movie.title }}">
+
+                        <i class="bi bi-trash3"></i>
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% url 'core:home' as home_url %}
+
+<a class="brand-logo {% if is_navbar %}navbar-brand{% endif %}"
+   {% if home_url %}
+       href="{{ home_url }}"
+   {% else %}
+       aria-disabled="true"
+   {% endif %}>
+
+    <i class="bi bi-camera-reels-fill"></i>
+
+    Movie<span>Space</span>
+
+</a>

@@ -1,0 +1,207 @@
+{% extends 'management/modals/base_modal.html' %}
+
+
+{% block modal_icon %}bi-trophy-fill{% endblock %}
+
+
+{% block modal_title %}
+
+    {% if is_edit %}
+
+        Edit Award
+
+    {% else %}
+
+        Add New Award
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_subtitle %}
+
+    {% if is_edit %}
+
+        Update award information and nomination results.
+
+    {% else %}
+
+        Add an award or nomination to an actor's profile.
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_submit_label %}
+
+    {% if is_edit %}
+
+        Save Changes
+
+    {% else %}
+
+        Add Award
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block modal_form_content %}
+
+
+    <section class="modal-form-section"
+             id="awardInformationSection"
+             data-modal-section="information">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-trophy"></i>
+
+            Award Information
+
+        </h3>
+
+
+        <div class="row g-3">
+
+            <div class="col-12">
+
+                {% include 'components/form_field.html' with field=form.award_name %}
+
+            </div>
+
+
+            <div class="col-12">
+
+                {% include 'components/form_field.html' with field=form.category %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.year %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% include 'components/form_field.html' with field=form.result %}
+
+            </div>
+
+        </div>
+
+
+        <div class="award-result-info mt-4">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="award-result-option">
+
+                        <i class="bi bi-trophy-fill text-gold"></i>
+
+                        <div>
+
+                            <strong>Won</strong>
+
+                            <p>
+
+                                The actor received the award.
+                                Counts toward award wins
+                                and total nominations.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="award-result-option">
+
+                        <i class="bi bi-award text-muted"></i>
+
+                        <div>
+
+                            <strong>Nominated</strong>
+
+                            <p>
+
+                                The actor was nominated
+                                but did not win the award.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="modal-form-section"
+             id="awardRelationshipsSection"
+             data-modal-section="relationships">
+
+        <h3 class="modal-section-title">
+
+            <i class="bi bi-diagram-3"></i>
+
+            Associated Actor and Movie
+
+        </h3>
+
+
+        <div class="row g-3">
+
+            <div class="col-12">
+
+                {% include 'components/form_field.html' with field=form.actor %}
+
+                <div class="form-text">
+
+                    Select the actor who received
+                    the award or nomination.
+
+                </div>
+
+            </div>
+
+
+            <div class="col-12">
+
+                {% include 'components/form_field.html' with field=form.movie %}
+
+                <div class="form-text">
+
+                    Select the associated movie if applicable.
+                    Leave empty for career awards or lifetime
+                    achievement awards.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+{% endblock %}

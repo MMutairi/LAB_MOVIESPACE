@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg site-navbar sticky-top">
+
+    <div class="container">
+
+
+        <!-- Brand Logo -->
+
+        {% include 'components/brand_logo.html' with is_navbar=True %}
+
+
+        <!-- Mobile Menu Button -->
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <!-- Navigation -->
+
+        <div class="collapse navbar-collapse"
+             id="mainNavbar">
+
+
+            <ul class="navbar-nav mx-auto">
+
+                {% include 'components/navigation_link.html' with route_name='core:home' namespace='core' link_icon='bi-house-door' link_label='Home' is_navbar=True %}
+
+                {% include 'components/navigation_link.html' with route_name='movies:movie_list' namespace='movies' link_icon='bi-film' link_label='Movies' is_navbar=True %}
+
+                {% include 'components/navigation_link.html' with route_name='actors:actor_list' namespace='actors' link_icon='bi-people' link_label='Actors' is_navbar=True %}
+
+                {% include 'components/navigation_link.html' with route_name='management:dashboard' namespace='management' link_icon='bi-grid' link_label='Manage' is_navbar=True %}
+
+            </ul>
+
+
+            <!-- Theme Switcher -->
+
+            <div class="navbar-actions">
+
+                <button
+                    type="button"
+                    id="themeToggle"
+                    class="theme-toggle"
+                    aria-label="Switch color theme"
+                    title="Switch color theme">
+
+                    <i id="themeIcon"
+                       class="bi bi-sun"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>

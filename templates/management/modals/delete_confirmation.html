@@ -1,0 +1,187 @@
+<div class="modal fade"
+     id="deleteConfirmationModal"
+     tabindex="-1"
+     aria-labelledby="deleteModalTitle"
+     aria-describedby="deleteModalDescription"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content delete-modal-content">
+
+
+            <div class="modal-header border-0">
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body delete-modal-body">
+
+                <div class="delete-confirmation-icon">
+
+                    <i class="bi bi-trash3-fill"
+                       aria-hidden="true"></i>
+
+                </div>
+
+
+                <h2 class="delete-modal-title"
+                    id="deleteModalTitle">
+
+                    Delete Record?
+
+                </h2>
+
+
+                <p class="delete-modal-description"
+                   id="deleteModalDescription">
+
+                    Are you sure you want to delete
+                    the following record?
+
+                </p>
+
+
+                <div class="delete-record-name"
+                     id="deleteRecordName">
+
+                </div>
+
+
+                <div class="delete-warning">
+
+                    <i class="bi bi-exclamation-triangle-fill"
+                       aria-hidden="true"></i>
+
+                    <div class="delete-warning-content">
+
+                        <strong>
+
+                            This action cannot be undone.
+
+                        </strong>
+
+
+                        <p data-delete-warning="movie"
+                           hidden>
+
+                            The movie, its reviews, cast
+                            relationships and gallery records
+                            will be deleted.
+
+                            Associated actor awards will remain,
+                            but their movie reference will
+                            be removed.
+
+                        </p>
+
+
+                        <p data-delete-warning="actor"
+                           hidden>
+
+                            The actor, associated cast
+                            relationships and award records
+                            will be deleted.
+
+                            Movies will remain in the database.
+
+                        </p>
+
+
+                        <p data-delete-warning="award"
+                           hidden>
+
+                            The selected award record will be
+                            deleted, and the actor's award
+                            statistics will be updated.
+
+                        </p>
+
+
+                        <p data-delete-warning="gallery"
+                           hidden>
+
+                            The selected image will be removed
+                            from the movie gallery.
+
+                        </p>
+
+
+                        <p data-delete-warning="default">
+
+                            The selected record will be
+                            permanently deleted.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="alert alert-danger mt-3"
+                     id="deleteModalError"
+                     role="alert"
+                     hidden>
+
+                </div>
+
+
+            </div>
+
+
+            <form
+                id="deleteConfirmationForm"
+                class="js-delete-form"
+                method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="modal-footer delete-modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn-outline-gold"
+                        data-bs-dismiss="modal">
+
+                        <i class="bi bi-x-lg"></i>
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                        id="confirmDeleteButton"
+                        disabled>
+
+                        <i class="bi bi-trash3"></i>
+
+                        <span id="confirmDeleteLabel">
+
+                            Delete Record
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

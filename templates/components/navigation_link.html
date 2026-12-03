@@ -1,0 +1,28 @@
+{% url route_name as link_url %}
+
+<li class="{% if is_navbar %}nav-item{% endif %}">
+
+    <a
+        class="{% if is_navbar %}nav-link{% endif %}{% if link_url and request.resolver_match.namespace == namespace %} active{% endif %}"
+
+        {% if link_url %}
+
+            href="{{ link_url }}"
+
+            {% if request.resolver_match.namespace == namespace %}
+                aria-current="page"
+            {% endif %}
+
+        {% else %}
+
+            aria-disabled="true"
+
+        {% endif %}>
+
+        <i class="bi {{ link_icon }}"></i>
+
+        {{ link_label }}
+
+    </a>
+
+</li>

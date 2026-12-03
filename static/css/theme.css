@@ -1,0 +1,145 @@
+:root {
+
+    /* Brand Colors */
+    --gold: #eab308;
+    --gold-light: #facc15;
+    --gold-dark: #a16207;
+
+    /* Typography */
+    --font-heading: "Outfit", sans-serif;
+    --font-body: "Inter", sans-serif;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* Layout */
+    --navbar-height: 75px;
+    --section-spacing: 80px;
+
+}
+
+/* ==========================================
+   DARK THEME — DEFAULT
+   ========================================== */
+
+:root,
+[data-bs-theme="dark"] {
+
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --background: #090b10;
+    --surface: #161b22;
+    --surface-hover: #202630;
+    --surface-secondary: #11151c;
+
+    /* Primary Colors */
+    --primary: #eab308;
+    --primary-hover: #facc15;
+    --primary-soft: rgba(234, 179, 8, 0.12);
+    --primary-contrast: #090b10;
+
+    /* Text Colors */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    /* Borders */
+    --border-color: #30363d;
+    --border-hover: #eab308;
+
+    /* Navigation and Footer */
+    --navbar-bg: rgba(9, 11, 16, 0.90);
+    --footer-bg: #07090d;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.20);
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.50);
+
+    --gold-glow: 0 0 25px rgba(234, 179, 8, 0.18);
+
+    /* Status Colors */
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #60a5fa;
+
+    /* Scrollbar */
+    --scrollbar-track: #090b10;
+    --scrollbar-thumb: #30363d;
+
+    /* Bootstrap Integration */
+    --bs-body-bg: var(--background);
+    --bs-body-color: var(--text-main);
+    --bs-border-color: var(--border-color);
+    --bs-secondary-color: var(--text-muted);
+    --bs-tertiary-bg: var(--surface);
+
+}
+
+
+/* ==========================================
+    LIGHT THEME
+   ========================================== */
+
+[data-bs-theme="light"] {
+
+    color-scheme: light;
+
+    /* Backgrounds */
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --surface-hover: #e2e8f0;
+    --surface-secondary: #f8fafc;
+
+    /* Primary Colors */
+    --primary: #a16207;
+    --primary-hover: #854d0e;
+    --primary-soft: rgba(161, 98, 7, 0.10);
+    --primary-contrast: #ffffff;
+
+    /* Text Colors */
+    --text-main: #0f172a;
+    --text-muted: #475569;
+
+    /* Borders */
+    --border-color: #dbe2ea;
+    --border-hover: #a16207;
+
+    /* Navigation and Footer */
+    --navbar-bg: rgba(255, 255, 255, 0.92);
+    --footer-bg: #ffffff;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+    --shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 60px rgba(15, 23, 42, 0.12);
+
+    --gold-glow: 0 0 25px rgba(161, 98, 7, 0.12);
+
+    /* Status Colors */
+    --success: #15803d;
+    --danger: #dc2626;
+    --warning: #b45309;
+    --info: #2563eb;
+
+    /* Scrollbar */
+    --scrollbar-track: #f1f5f9;
+    --scrollbar-thumb: #cbd5e1;
+
+    /* Bootstrap Integration */
+    --bs-body-bg: var(--background);
+    --bs-body-color: var(--text-main);
+    --bs-border-color: var(--border-color);
+    --bs-secondary-color: var(--text-muted);
+    --bs-tertiary-bg: var(--surface);
+
+}
