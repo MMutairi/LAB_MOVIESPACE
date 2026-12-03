@@ -1126,6 +1126,22 @@ textarea.form-control {
 
 
 /* ==========================================
+   SHARED CATEGORY BADGES
+   ========================================== */
+
+.category-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.category-badges .category-badge {
+    white-space: nowrap;
+}
+
+
+/* ==========================================
    UNAVAILABLE NAVIGATION LINKS
    ========================================== */
 

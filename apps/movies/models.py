@@ -5,25 +5,27 @@ from django.core.validators import (
 from django.db import models
 
 
-class Movie(models.Model):
+class Category(models.Model):
 
-    class Category(models.TextChoices):
-        ACTION = "action", "Action"
-        ADVENTURE = "adventure", "Adventure"
-        COMEDY = "comedy", "Comedy"
-        DRAMA = "drama", "Drama"
-        HORROR = "horror", "Horror"
-        SCIENCE_FICTION = "science_fiction", "Science Fiction"
-        THRILLER = "thriller", "Thriller"
-        FANTASY = "fantasy", "Fantasy"
-        ROMANCE = "romance", "Romance"
-        ANIMATION = "animation", "Animation"
-        CRIME = "crime", "Crime"
-        DOCUMENTARY = "documentary", "Documentary"
-        MYSTERY = "mystery", "Mystery"
-        WAR = "war", "War"
-        HISTORY = "history", "History"
-        WESTERN = "western", "Western"
+    name = models.CharField(
+        max_length=50,
+        unique=True,
+    )
+
+    slug = models.SlugField(
+        max_length=50,
+        unique=True,
+    )
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name_plural = "Categories"
+
+
+class Movie(models.Model):
 
     class AgeRating(models.TextChoices):
         GENERAL = "G", "G"
@@ -44,9 +46,9 @@ class Movie(models.Model):
         ]
     )
 
-    category = models.CharField(
-        max_length=50,
-        choices=Category.choices,
+    categories = models.ManyToManyField(
+        Category,
+        related_name="movies",
     )
 
     age_rating = models.CharField(

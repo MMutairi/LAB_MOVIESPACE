@@ -1336,3 +1336,93 @@ a.table-item-title:hover {
     }
 
 }
+/* ==========================================
+   MOVIE CATEGORY SELECTION
+   ========================================== */
+
+.category-selection #id_categories {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.category-selection #id_categories label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    height: 100%;
+    padding: 12px;
+
+    background-color: var(--surface-secondary);
+    color: var(--text-main);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.category-selection #id_categories label:hover {
+    border-color: var(--primary);
+}
+
+.category-selection #id_categories input {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+.category-selection #id_categories label:has(input:checked) {
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.category-selection #id_categories label:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* Tablet */
+
+@media (max-width: 991.98px) {
+
+    .category-selection #id_categories {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+
+    .category-selection #id_categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Small Mobile */
+
+@media (max-width: 359.98px) {
+
+    .category-selection #id_categories {
+        grid-template-columns: 1fr;
+    }
+
+}

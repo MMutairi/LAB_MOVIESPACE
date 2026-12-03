@@ -86,9 +86,13 @@
             </div>
 
 
-            <div class="col-md-6">
+            <div class="col-12">
 
-                {% include 'components/form_field.html' with field=form.category %}
+                <div class="category-selection">
+
+                    {% include 'components/form_field.html' with field=form.categories %}
+
+                </div>
 
             </div>
 

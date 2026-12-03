@@ -4,7 +4,7 @@
 {% block table_header %}
 
     <th scope="col">Movie</th>
-    <th scope="col">Category</th>
+    <th scope="col">Categories</th>
     <th scope="col">Release Year</th>
     <th scope="col">Age Rating</th>
     <th scope="col">Duration</th>
@@ -63,11 +63,7 @@
 
 
             <td>
-
-                <span class="category-badge">
-                    {{ movie.get_category_display }}
-                </span>
-
+                {% include 'components/category_badges.html' with categories=movie.categories.all only %}
             </td>
 
 

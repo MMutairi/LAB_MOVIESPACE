@@ -15,7 +15,7 @@ class MovieForm(forms.ModelForm):
             "title",
             "description",
             "release_year",
-            "category",
+            "categories",
             "age_rating",
             "duration",
             "director",
@@ -24,6 +24,10 @@ class MovieForm(forms.ModelForm):
             "awards_won",
             "award_nominations",
         ]
+
+        help_texts = {
+            "categories": "Select one or more categories.",
+        }
 
         widgets = {
             "title": forms.TextInput(attrs={
@@ -43,9 +47,7 @@ class MovieForm(forms.ModelForm):
                 "max": 2100,
             }),
 
-            "category": forms.Select(attrs={
-                "class": "form-select",
-            }),
+            "categories": forms.CheckboxSelectMultiple(),
 
             "age_rating": forms.Select(attrs={
                 "class": "form-select",

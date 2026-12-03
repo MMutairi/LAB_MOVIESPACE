@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.db.models import Avg, Count, Q
+from django.db.models import Avg, Count, Exists, OuterRef, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.template.loader import render_to_string
@@ -25,9 +25,18 @@ def dashboard(request):
 
     query = request.GET.get("q", "").strip()
 
-    movies = Movie.objects.annotate(
+    movies = Movie.objects.prefetch_related(
+        "categories",
+    ).annotate(
         average_score=Avg("reviews__score"),
-        review_count=Count("reviews"),
+        review_count=Count(
+            "reviews",
+            distinct=True,
+        ),
+        gallery_count=Count(
+            "gallery_images",
+            distinct=True,
+        ),
     ).order_by("-release_year", "title")
 
     actors = Actor.objects.annotate(
@@ -53,9 +62,15 @@ def dashboard(request):
 
     if query:
 
+        category_matches = Movie.categories.through.objects.filter(
+            movie_id=OuterRef("pk"),
+            category__name__icontains=query,
+        )
+
         movies = movies.filter(
             Q(title__icontains=query)
             | Q(director__icontains=query)
+            | Q(Exists(category_matches))
         )
 
         actors = actors.filter(

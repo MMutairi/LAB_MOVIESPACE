@@ -1,0 +1,21 @@
+<div class="category-badges">
+
+    {% for category in categories %}
+
+        <span class="category-badge">
+
+            {{ category.name }}
+
+        </span>
+
+    {% empty %}
+
+        <span class="text-muted">
+
+            Uncategorized
+
+        </span>
+
+    {% endfor %}
+
+</div>
