@@ -1,0 +1,102 @@
+<div class="review-form-container"
+     id="review-form">
+
+    <div class="review-form-header">
+
+        <i class="bi bi-pencil-square"></i>
+
+        <h3>Write a Review</h3>
+
+        <p>
+            Share your experience with other movie lovers.
+        </p>
+
+    </div>
+
+
+    <form
+        method="POST"
+        action="{% url 'movies:movie_detail' movie.pk %}#review-form"
+        class="movie-review-form">
+
+        {% csrf_token %}
+
+
+        {% if review_form.non_field_errors %}
+
+            <div class="alert alert-danger">
+
+                {{ review_form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="review-form-group">
+
+            {% include 'components/star_rating_input.html' with field=review_form.score only %}
+
+        </div>
+
+
+        <div class="review-form-group">
+
+            <label
+                for="{{ review_form.text.id_for_label }}"
+                class="form-label">
+
+                Your Review
+
+                <span class="text-danger">*</span>
+
+            </label>
+
+            {{ review_form.text }}
+
+
+            {% for error in review_form.text.errors %}
+
+                <div class="text-danger small mt-2">
+
+                    {{ error }}
+
+                </div>
+
+            {% endfor %}
+
+
+            <div class="review-text-footer">
+
+                <span class="form-text">
+
+                    Minimum 10 characters.
+
+                </span>
+
+                <span
+                    class="review-character-counter"
+                    data-review-counter>
+
+                    {{ review_form.text.value|default_if_none:""|length }} / 2000
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="btn-gold review-submit-button">
+
+            <i class="bi bi-send-fill"></i>
+
+            Submit Review
+
+        </button>
+
+    </form>
+
+</div>

@@ -1,0 +1,201 @@
+{% with backdrop=gallery_images.0 %}
+
+    <section class="movie-detail-hero">
+
+        <div class="movie-hero-backdrop">
+
+            {% if backdrop %}
+
+                <img
+                    src="{{ backdrop.image.url }}"
+                    alt=""
+                    class="movie-backdrop-image"
+                    fetchpriority="high">
+
+            {% elif movie.featured_image %}
+
+                <img
+                    src="{{ movie.featured_image.url }}"
+                    alt=""
+                    class="movie-backdrop-image"
+                    fetchpriority="high">
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="movie-hero-overlay"></div>
+        <div class="container movie-hero-container">
+
+            <div class="row align-items-end g-4 g-lg-5">
+
+                <div class="col-md-4 col-lg-3">
+
+                    <div class="movie-detail-poster"
+                         data-reveal>
+
+                        {% if movie.featured_image %}
+
+                            <img
+                                src="{{ movie.featured_image.url }}"
+                                alt="{{ movie.title }} poster"
+                                class="img-fluid">
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-8 col-lg-9">
+
+                    <div class="movie-hero-information"
+                         data-reveal>
+
+                        <span class="movie-hero-eyebrow">
+
+                            <i class="bi bi-film"></i>
+
+                            EXPLORE THE STORY
+
+                        </span>
+
+                        <h1 class="movie-detail-title">
+
+                            {{ movie.title }}
+
+                        </h1>
+
+                        <div class="movie-detail-meta">
+
+                            <span>
+
+                                <i class="bi bi-calendar3"></i>
+
+                                {{ movie.release_year }}
+
+                            </span>
+
+                            <span>
+
+                                <i class="bi bi-clock"></i>
+
+                                {{ movie.duration }} min
+
+                            </span>
+
+                            <span class="movie-age-rating">
+
+                                <i class="bi bi-shield-check"></i>
+
+                                {{ movie.get_age_rating_display }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="movie-detail-categories">
+
+                            {% include 'components/category_badges.html' with movie=movie only %}
+
+                        </div>
+
+                        <div class="movie-director">
+
+                            <span>
+
+                                Directed by
+
+                            </span>
+
+                            <strong>
+
+                                {{ movie.director }}
+
+                            </strong>
+
+                        </div>
+
+                        <div class="movie-hero-rating">
+
+                            <i class="bi bi-star-fill"></i>
+
+                            {% if movie.review_count %}
+
+                                <strong>
+
+                                    {{ movie.average_score|floatformat:1 }}
+
+                                </strong>
+
+                                <span>/ 5</span>
+
+                                <span class="movie-rating-count">
+
+                                    ({{ movie.review_count }}
+                                    review{{ movie.review_count|pluralize }})
+
+                                </span>
+
+                            {% else %}
+
+                                <span>
+
+                                    Not rated yet
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="movie-hero-actions">
+
+                            {% if trailer %}
+
+                                <a
+                                    href="#trailer"
+                                    class="btn-gold">
+
+                                    <i class="bi bi-play-circle-fill"></i>
+
+                                    Watch Trailer
+
+                                </a>
+
+                            {% endif %}
+
+                            <a
+                                href="#review-form"
+                                class="btn-outline-gold">
+
+                                <i class="bi bi-star"></i>
+
+                                Write Review
+
+                            </a>
+
+                            <a
+                                href="{% url 'movies:movie_list' %}"
+                                class="btn-outline-gold">
+
+                                <i class="bi bi-arrow-left"></i>
+
+                                All Movies
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endwith %}

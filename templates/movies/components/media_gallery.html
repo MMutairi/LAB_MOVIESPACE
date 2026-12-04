@@ -1,0 +1,33 @@
+{% if gallery_images %}
+
+    <section
+        id="gallery"
+        class="movie-gallery-section">
+
+        <div class="container">
+
+            <div class="movie-gallery-header"
+                 data-reveal>
+
+                {% include 'components/section_heading.html' with eyebrow="BEHIND THE SCENES" title="Media Gallery" description="Explore memorable moments and images from the movie." only %}
+
+                <div class="gallery-total-count">
+
+                    <i class="bi bi-images"></i>
+
+                    {{ gallery_images|length }}
+
+                    image{{ gallery_images|length|pluralize }}
+
+                </div>
+
+            </div>
+
+
+            {% include 'components/image_gallery.html' with images=gallery_images gallery_id="movieGallery" title=movie.title only %}
+
+        </div>
+
+    </section>
+
+{% endif %}

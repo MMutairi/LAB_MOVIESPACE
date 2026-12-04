@@ -1,0 +1,86 @@
+<section class="movie-overview-section">
+
+    <div class="container">
+
+        <div class="movie-overview-content"
+             data-reveal>
+
+            {% include 'components/section_heading.html' with eyebrow="ABOUT THE MOVIE" title="Storyline" description="Discover the story behind the movie." only %}
+            <div class="movie-storyline">
+
+                {{ movie.description|linebreaks }}
+
+            </div>
+
+            <dl class="movie-information-grid">
+
+                <div class="movie-information-item">
+
+                    <i class="bi bi-person-video3"></i>
+
+                    <div>
+
+                        <dt>Director</dt>
+
+                        <dd>{{ movie.director }}</dd>
+
+                    </div>
+
+                </div>
+
+
+                <div class="movie-information-item">
+
+                    <i class="bi bi-calendar3"></i>
+
+                    <div>
+
+                        <dt>Release Year</dt>
+
+                        <dd>{{ movie.release_year }}</dd>
+
+                    </div>
+
+                </div>
+
+
+                <div class="movie-information-item">
+
+                    <i class="bi bi-clock-history"></i>
+
+                    <div>
+
+                        <dt>Duration</dt>
+
+                        <dd>{{ movie.duration }} minutes</dd>
+
+                    </div>
+
+                </div>
+
+
+                <div class="movie-information-item">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+
+                        <dt>Age Rating</dt>
+
+                        <dd>
+
+                            {{ movie.get_age_rating_display }}
+
+                        </dd>
+
+                    </div>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+</section>

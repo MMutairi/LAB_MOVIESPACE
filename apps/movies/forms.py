@@ -127,25 +127,58 @@ class MovieImageForm(forms.ModelForm):
 
 class ReviewForm(forms.ModelForm):
 
+    score = forms.TypedChoiceField(
+        choices=[
+            (1, "Poor"),
+            (2, "Fair"),
+            (3, "Good"),
+            (4, "Very Good"),
+            (5, "Excellent"),
+        ],
+        coerce=int,
+        widget=forms.RadioSelect(attrs={
+            "class": "rating-input",
+        }),
+        label="Your Rating",
+    )
+
     class Meta:
         model = Review
 
         fields = [
-            "text",
             "score",
+            "text",
         ]
 
         widgets = {
             "text": forms.Textarea(attrs={
                 "class": "form-control",
-                "rows": 4,
+                "rows": 5,
                 "placeholder": "Share your thoughts...",
-            }),
-
-            "score": forms.RadioSelect(attrs={
-                "class": "rating-input",
+                "maxlength": 2000,
+                "id": "reviewText",
             }),
         }
+
+        labels = {
+            "text": "Your Review",
+        }
+
+    def clean_text(self):
+
+        text = self.cleaned_data["text"].strip()
+
+        if len(text) < 10:
+            raise forms.ValidationError(
+                "Your review must contain at least 10 characters."
+            )
+
+        if len(text) > 2000:
+            raise forms.ValidationError(
+                "Your review cannot exceed 2000 characters."
+            )
+
+        return text
 
 
 CastFormSet = inlineformset_factory(

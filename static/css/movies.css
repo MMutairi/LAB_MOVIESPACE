@@ -29,3 +29,324 @@
     }
 
 }
+/* ==========================================
+   MOVIE MEDIA GALLERY
+   ========================================== */
+
+.movie-gallery-section {
+    padding: 70px 0;
+
+    scroll-margin-top: 100px;
+}
+
+.movie-gallery-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.gallery-total-count {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    background: var(
+        --primary-soft,
+        rgba(212, 175, 55, 0.1)
+    );
+
+    color: var(--primary, #d4af37);
+
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 8px;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+
+    .movie-gallery-section {
+        padding: 40px 0;
+    }
+
+}
+/* ==========================================
+   MOVIE CAST
+   ========================================== */
+
+.movie-cast-section {
+    padding: 75px 0;
+}
+
+.cast-card {
+    height: 100%;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.cast-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--primary, #d4af37);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Cast Image */
+
+.cast-card-image {
+    position: relative;
+    display: block;
+
+    aspect-ratio: 3 / 4;
+
+    background: var(--surface);
+
+    overflow: hidden;
+}
+
+.cast-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+
+    transition: transform 0.4s ease;
+}
+
+.cast-card:hover .cast-card-image img {
+    transform: scale(1.06);
+}
+
+.cast-image-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--text-muted);
+
+    font-size: 3rem;
+}
+
+.cast-card-overlay {
+    position: absolute;
+
+    right: 10px;
+    bottom: 10px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: #d4af37;
+    color: #090b10;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.cast-card:hover .cast-card-overlay,
+.cast-card:focus-within .cast-card-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Cast Information */
+
+.cast-card-content {
+    padding: 16px;
+}
+
+.cast-actor-name {
+    margin-bottom: 7px;
+
+    color: var(--text-main);
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.cast-actor-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cast-actor-name a:hover {
+    color: var(--primary, #d4af37);
+}
+
+.cast-character-name {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--primary, #d4af37);
+
+    font-size: 0.8rem;
+
+    overflow-wrap: anywhere;
+}
+
+.cast-profile-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--text-muted);
+
+    font-size: 0.75rem;
+    text-decoration: none;
+}
+
+.cast-profile-link:hover {
+    color: var(--primary, #d4af37);
+}
+
+
+/* ==========================================
+   MOVIE AWARDS
+   ========================================== */
+
+.movie-awards-section {
+    padding: 75px 0;
+
+    background: var(--surface);
+
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.movie-awards-stats {
+    max-width: 650px;
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.movie-awards-stats .stat-card {
+    height: 100%;
+}
+
+.movie-awards-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin-top: 40px;
+}
+
+.movie-awards-subtitle {
+    margin-bottom: 10px;
+
+    color: var(--text-main);
+
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   RELATED MOVIES
+   ========================================== */
+
+.related-movies-section {
+    padding: 75px 0;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 767.98px) {
+
+    .movie-cast-section,
+    .movie-awards-section,
+    .related-movies-section {
+        padding: 40px 0;
+    }
+
+    .cast-card-content {
+        padding: 12px;
+    }
+
+    .cast-actor-name {
+        font-size: 0.9rem;
+    }
+
+    .cast-character-name {
+        font-size: 0.75rem;
+    }
+
+    .cast-card-overlay {
+        opacity: 1;
+        transform: none;
+    }
+
+    .movie-awards-list {
+        margin-top: 25px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cast-card,
+    .cast-card-image img,
+    .cast-card-overlay {
+        transition: none;
+    }
+
+    .cast-card:hover,
+    .cast-card:hover .cast-card-image img {
+        transform: none;
+    }
+
+}

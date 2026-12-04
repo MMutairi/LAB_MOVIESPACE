@@ -1,0 +1,142 @@
+<div
+    class="modal fade gallery-modal"
+    id="{{ gallery_id }}Modal"
+    tabindex="-1"
+    aria-labelledby="{{ gallery_id }}ModalTitle"
+    aria-hidden="true"
+    data-gallery-modal>
+
+    <div class="modal-dialog modal-fullscreen">
+
+        <div class="modal-content gallery-modal-content">
+
+
+            <div class="modal-header gallery-modal-header">
+
+                <div>
+
+                    <h2
+                        class="modal-title gallery-modal-title"
+                        id="{{ gallery_id }}ModalTitle">
+
+                        {{ title }}
+
+                    </h2>
+
+                    <span
+                        class="gallery-image-counter"
+                        data-gallery-counter
+                        aria-live="polite">
+
+                        1 / {{ images|length }}
+
+                    </span>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="gallery-close-button"
+                    data-bs-dismiss="modal"
+                    aria-label="Close gallery">
+
+                    <i class="bi bi-x-lg"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body gallery-modal-body">
+
+                <div
+                    id="{{ gallery_id }}Carousel"
+                    class="carousel slide gallery-carousel"
+                    data-bs-interval="false"
+                    data-bs-keyboard="true"
+                    data-bs-touch="true">
+
+                    <div class="carousel-inner">
+
+                        {% for item in images %}
+
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+                                <div class="gallery-slide">
+
+                                    <img
+                                        {% if forloop.first %}
+                                            src="{{ item.image.url }}"
+                                        {% else %}
+                                            data-src="{{ item.image.url }}"
+                                        {% endif %}
+                                        alt="{{ title }} — Image {{ forloop.counter }}"
+                                        class="gallery-full-image"
+                                        decoding="async">
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    {% if images|length > 1 %}
+
+                        <button
+                            class="carousel-control-prev"
+                            type="button"
+                            data-bs-target="#{{ gallery_id }}Carousel"
+                            data-bs-slide="prev"
+                            aria-label="Previous image">
+
+                            <i class="bi bi-chevron-left"></i>
+
+                        </button>
+
+
+                        <button
+                            class="carousel-control-next"
+                            type="button"
+                            data-bs-target="#{{ gallery_id }}Carousel"
+                            data-bs-slide="next"
+                            aria-label="Next image">
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </button>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer gallery-modal-footer">
+
+                <span>
+
+                    <i class="bi bi-images"></i>
+
+                    {{ images|length }}
+
+                    image{{ images|length|pluralize }}
+
+                </span>
+
+                <span class="gallery-keyboard-hint">
+
+                    Use arrow keys to navigate · ESC to close
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

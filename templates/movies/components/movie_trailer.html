@@ -1,0 +1,43 @@
+{% if trailer %}
+
+    <section
+        id="trailer"
+        class="movie-trailer-section">
+
+        <div class="container">
+
+            <div data-reveal>
+
+                {% include 'components/section_heading.html' with eyebrow="EXPERIENCE THE MOVIE" title="Movie Trailer" description="Get a glimpse of the story before watching the movie." only %}
+
+            </div>
+
+
+            <div class="movie-trailer-container"
+                 data-reveal>
+
+                {% with backdrop=gallery_images.0 %}
+
+                    {% if backdrop %}
+
+                        {% include 'components/video_player.html' with video=trailer title=movie.title poster=backdrop.image.url only %}
+
+                    {% elif movie.featured_image %}
+
+                        {% include 'components/video_player.html' with video=trailer title=movie.title poster=movie.featured_image.url only %}
+
+                    {% else %}
+
+                        {% include 'components/video_player.html' with video=trailer title=movie.title only %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endif %}

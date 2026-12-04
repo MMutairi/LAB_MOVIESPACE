@@ -1,9 +1,12 @@
+from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Exists, F, OuterRef, Q
-from django.shortcuts import render
-from django.views.decorators.http import require_GET
-
-from .models import Category, Movie
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_GET, require_http_methods
+from .forms import ReviewForm
+from .models import Movie, Category
+from .utils import get_trailer_data
 
 
 @require_GET
@@ -207,5 +210,147 @@ def movie_list(request):
     return render(
         request,
         "movies/movie_list.html",
+        context,
+    )
+
+
+@require_http_methods(["GET", "POST"])
+def movie_detail(request, pk):
+
+    # Get movie information
+
+    movie = get_object_or_404(
+        Movie.objects.prefetch_related(
+            "categories",
+            "gallery_images",
+            "cast_members__actor",
+        ).annotate(
+            average_score=Avg("reviews__score"),
+            review_count=Count(
+                "reviews",
+                distinct=True,
+            ),
+        ),
+        pk=pk,
+    )
+
+    # Review submission
+
+    if request.method == "POST":
+
+        review_form = ReviewForm(request.POST)
+
+        if review_form.is_valid():
+
+            review = review_form.save(
+                commit=False,
+            )
+
+            review.movie = movie
+            review.save()
+
+            messages.success(
+                request,
+                "Your review has been submitted.",
+            )
+
+            return redirect(
+                reverse(
+                    "movies:movie_detail",
+                    kwargs={"pk": movie.pk},
+                )
+            )
+
+        messages.error(
+            request,
+            "Please correct the errors in your review.",
+        )
+
+    else:
+
+        review_form = ReviewForm()
+
+    cast_members = movie.cast_members.select_related(
+        "actor",
+    )
+
+    # Actor awards associated with this movie
+
+    movie_awards = movie.actor_awards.select_related(
+        "actor",
+    ).order_by(
+        "-year",
+        "award_name",
+        "pk",
+    )
+
+    gallery_images = movie.gallery_images.all()
+
+    reviews = movie.reviews.all()
+
+    rating_counts = {
+        row["score"]: row["review_count"]
+        for row in reviews.values("score").annotate(
+            review_count=Count("id"),
+        )
+    }
+
+    rating_distribution = {
+        score: rating_counts.get(score, 0)
+        for score in range(1, 6)
+    }
+
+    category_ids = movie.categories.values_list(
+        "pk",
+        flat=True,
+    )
+
+    category_matches = (
+        Movie.categories.through.objects.filter(
+            movie_id=OuterRef("pk"),
+            category_id__in=category_ids,
+        )
+    )
+
+    related_movies = (
+        Movie.objects
+        .exclude(pk=movie.pk)
+        .filter(Exists(category_matches))
+        .prefetch_related("categories")
+        .annotate(
+            average_score=Avg("reviews__score"),
+            review_count=Count(
+                "reviews",
+                distinct=True,
+            ),
+        )
+        .order_by(
+            "-release_year",
+            "title",
+            "pk",
+        )[:4]
+    )
+
+    # Trailer information
+
+    trailer = get_trailer_data(movie.trailer_url)
+
+    # Template context
+
+    context = {
+        "movie": movie,
+        "cast_members": cast_members,
+        "gallery_images": gallery_images,
+        "reviews": reviews,
+        "review_form": review_form,
+        "rating_distribution": rating_distribution,
+        "related_movies": related_movies,
+        "trailer": trailer,
+        "movie_awards": movie_awards,
+    }
+
+    return render(
+        request,
+        "movies/movie_detail.html",
         context,
     )

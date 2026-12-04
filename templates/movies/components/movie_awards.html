@@ -1,0 +1,56 @@
+<section
+    id="awards"
+    class="movie-awards-section">
+
+    <div class="container">
+
+
+        <div data-reveal>
+
+            {% include 'components/section_heading.html' with eyebrow="CELEBRATING EXCELLENCE" title="Awards & Nominations" description="Recognizing outstanding achievements in cinema." only %}
+
+        </div>
+
+
+        <div class="row g-4 movie-awards-stats">
+
+            <div class="col-6"
+                 data-reveal>
+
+                {% include 'components/stat_card.html' with icon="bi-trophy-fill" value=movie.awards_won label="Awards Won" only %}
+
+            </div>
+
+            <div class="col-6"
+                 data-reveal>
+
+                {% include 'components/stat_card.html' with icon="bi-award-fill" value=movie.award_nominations label="Nominations" only %}
+
+            </div>
+
+        </div>
+
+
+        {% if movie_awards %}
+
+            <div class="movie-awards-list">
+
+                <h3 class="movie-awards-subtitle">
+
+                    Cast Achievements
+
+                </h3>
+
+                {% for award in movie_awards %}
+
+                    {% include 'components/award_card.html' with award=award only %}
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>

@@ -1,0 +1,78 @@
+{% if video %}
+
+    <div class="space-video-player">
+
+        {% if video.type == "youtube" or video.type == "vimeo" %}
+
+            <div class="ratio ratio-16x9">
+
+                <iframe
+                    src="{{ video.url }}"
+                    title="{{ title|default:'Video player' }}"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen>
+
+                </iframe>
+
+            </div>
+
+        {% elif video.type == "mp4" %}
+
+            <div class="ratio ratio-16x9">
+
+                <video
+                    controls
+                    playsinline
+                    preload="none"
+                    {% if poster %}
+                        poster="{{ poster }}"
+                    {% endif %}>
+
+                    <source
+                        src="{{ video.url }}"
+                        type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                </video>
+
+            </div>
+
+        {% else %}
+
+            <div class="video-external-placeholder">
+
+                <i class="bi bi-play-circle"></i>
+
+                <h3>Watch Video</h3>
+
+                <p>
+                    This video is available on an external website.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="video-player-actions">
+
+            <a
+                href="{{ video.original_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-gold">
+
+                <i class="bi bi-box-arrow-up-right"></i>
+
+                Open Original Video
+
+            </a>
+
+        </div>
+
+    </div>
+
+{% endif %}

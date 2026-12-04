@@ -1,0 +1,122 @@
+<article
+    class="award-card {% if award.result == 'won' %}award-won{% else %}award-nominated{% endif %}"
+    data-reveal>
+
+
+    <div class="award-card-icon">
+
+        {% if award.result == "won" %}
+
+            <i class="bi bi-trophy-fill"></i>
+
+        {% else %}
+
+            <i class="bi bi-award"></i>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="award-card-information">
+
+        <h4 class="award-card-title">
+
+            {{ award.award_name }}
+
+        </h4>
+
+        <p class="award-card-category">
+
+            {{ award.category }}
+
+        </p>
+
+        <div class="award-card-meta">
+
+            {% if award.actor %}
+
+                {% url 'actors:actor_detail' award.actor.pk as actor_url %}
+
+                <span>
+
+                    <i class="bi bi-person"></i>
+
+                    {% if actor_url %}
+
+                        <a href="{{ actor_url }}">
+
+                            {{ award.actor.name }}
+
+                        </a>
+
+                    {% else %}
+
+                        {{ award.actor.name }}
+
+                    {% endif %}
+
+                </span>
+
+            {% endif %}
+
+
+            {% if show_movie and award.movie %}
+
+                {% url 'movies:movie_detail' award.movie.pk as movie_url %}
+
+                <span>
+
+                    <i class="bi bi-film"></i>
+
+                    {% if movie_url %}
+
+                        <a href="{{ movie_url }}">
+
+                            {{ award.movie.title }}
+
+                        </a>
+
+                    {% else %}
+
+                        {{ award.movie.title }}
+
+                    {% endif %}
+
+                </span>
+
+            {% endif %}
+
+
+            <span>
+
+                <i class="bi bi-calendar3"></i>
+
+                {{ award.year }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <span class="award-result">
+
+        {% if award.result == "won" %}
+
+            <i class="bi bi-check-circle-fill"></i>
+
+            Won
+
+        {% else %}
+
+            <i class="bi bi-bookmark-star"></i>
+
+            Nominated
+
+        {% endif %}
+
+    </span>
+
+</article>

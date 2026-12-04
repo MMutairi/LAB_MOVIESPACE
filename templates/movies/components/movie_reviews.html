@@ -1,0 +1,93 @@
+<section
+    id="reviews"
+    class="movie-reviews-section">
+
+    <div class="container">
+
+
+        <div data-reveal>
+
+            {% include 'components/section_heading.html' with eyebrow="AUDIENCE OPINIONS" title="Ratings & Reviews" description="Discover what other movie lovers think and share your own experience." only %}
+
+        </div>
+
+
+        <div class="row g-4 align-items-start">
+
+            <div class="col-lg-5"
+                 data-reveal>
+
+                {% include 'movies/components/rating_summary.html' %}
+
+            </div>
+
+            <div class="col-lg-7"
+                 data-reveal>
+
+                {% include 'movies/components/review_form.html' %}
+
+            </div>
+
+        </div>
+
+
+        <div class="audience-reviews">
+            <div class="audience-reviews-header">
+
+                <div>
+
+                    <h3 class="audience-reviews-title">
+
+                        Audience Reviews
+
+                    </h3>
+
+                    <p class="audience-reviews-description">
+
+                        Latest reviews from our community.
+
+                    </p>
+
+                </div>
+
+                <span class="audience-review-count">
+
+                    <i class="bi bi-chat-left-text"></i>
+
+                    {{ movie.review_count }}
+
+                    review{{ movie.review_count|pluralize }}
+
+                </span>
+
+            </div>
+
+
+            {% if reviews %}
+
+                <div class="row g-4">
+
+                    {% for review in reviews %}
+
+                        <div class="col-md-6"
+                             data-reveal>
+
+                            {% include 'components/review_card.html' with review=review show_movie=False only %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                {% include 'components/empty_state.html' with icon="bi-chat-square-text" title="No reviews yet" description="Be the first to share your thoughts about this movie." action_url="#review-form" action_text="Write a Review" only %}
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>

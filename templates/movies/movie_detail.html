@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block title %}
+
+    {{ movie.title }} | MovieSpace
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/movies.css' %}">
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/gallery.css' %}">
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/reviews.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="movie-detail-page">
+
+
+        {% include 'movies/components/movie_hero.html' %}
+        {% include 'movies/components/movie_overview.html' %}
+        {% include 'movies/components/movie_trailer.html' %}
+        {% include 'movies/components/movie_cast.html' %}
+        {% include 'movies/components/media_gallery.html' %}
+        {% include 'movies/components/movie_awards.html' %}
+        {% include 'movies/components/movie_reviews.html' %}
+        {% include 'movies/components/related_movies.html' %}
+
+
+    </div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+    <script
+        src="{% static 'js/gallery.js' %}"
+        defer>
+    </script>
+
+    <script
+        src="{% static 'js/reviews.js' %}"
+        defer>
+    </script>
+
+{% endblock %}

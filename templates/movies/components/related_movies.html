@@ -1,0 +1,25 @@
+{% if related_movies %}
+
+    <section
+        id="related-movies"
+        class="related-movies-section">
+
+        <div class="container">
+
+            {% url 'movies:movie_list' as movies_url %}
+
+
+            <div data-reveal>
+
+                {% include 'components/section_heading.html' with eyebrow="CONTINUE EXPLORING" title="You May Also Like" description="Discover more movies from similar genres." link_url=movies_url link_text="Explore All Movies" only %}
+
+            </div>
+
+
+            {% include 'components/movie_grid.html' with movies=related_movies only %}
+
+        </div>
+
+    </section>
+
+{% endif %}

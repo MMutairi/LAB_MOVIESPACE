@@ -1,0 +1,47 @@
+{% if images %}
+
+    <div class="space-gallery"
+         id="{{ gallery_id }}">
+
+        <div class="row g-3">
+
+            {% for item in images %}
+
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <button
+                        type="button"
+                        class="gallery-thumbnail"
+                        data-bs-toggle="modal"
+                        data-bs-target="#{{ gallery_id }}Modal"
+                        data-gallery-index="{{ forloop.counter0 }}"
+                        aria-label="Open image {{ forloop.counter }}"
+                        data-reveal>
+
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ title }} — Image {{ forloop.counter }}"
+                            loading="lazy"
+                            decoding="async">
+
+                        <span class="gallery-thumbnail-overlay">
+
+                            <i class="bi bi-arrows-fullscreen"
+                               aria-hidden="true"></i>
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% include 'components/gallery_lightbox.html' with images=images gallery_id=gallery_id title=title only %}
+
+    </div>
+
+{% endif %}

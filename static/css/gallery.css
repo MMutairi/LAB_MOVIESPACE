@@ -1,0 +1,267 @@
+.gallery-thumbnail {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    cursor: zoom-in;
+}
+
+.gallery-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.gallery-thumbnail-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+
+    font-size: 1.5rem;
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+.gallery-thumbnail:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-thumbnail:hover .gallery-thumbnail-overlay,
+.gallery-thumbnail:focus-visible .gallery-thumbnail-overlay {
+    opacity: 1;
+}
+
+.gallery-thumbnail:focus-visible {
+    outline: 2px solid var(--primary, #d4af37);
+    outline-offset: 3px;
+}
+
+
+/* Fullscreen Modal */
+
+.gallery-modal-content {
+    background: #080a0e;
+    color: #ffffff;
+}
+
+.gallery-modal-header {
+    flex-shrink: 0;
+
+    padding: 20px 30px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gallery-modal-title {
+    margin-bottom: 5px;
+
+    color: #ffffff;
+
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.gallery-image-counter {
+    color: #a1a1aa;
+
+    font-size: 0.8rem;
+}
+
+.gallery-close-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    transition: background-color 0.2s ease;
+}
+
+.gallery-close-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* Gallery Carousel */
+
+.gallery-modal-body {
+    min-height: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+}
+
+.gallery-carousel,
+.gallery-carousel .carousel-inner,
+.gallery-carousel .carousel-item {
+    height: 100%;
+}
+
+.gallery-slide {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 20px 70px;
+}
+
+.gallery-full-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* Navigation Buttons */
+
+.gallery-carousel .carousel-control-prev,
+.gallery-carousel .carousel-control-next {
+    top: 50%;
+    bottom: auto;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 1.2rem;
+
+    opacity: 0.8;
+
+    transform: translateY(-50%);
+}
+
+.gallery-carousel .carousel-control-prev {
+    left: 15px;
+}
+
+.gallery-carousel .carousel-control-next {
+    right: 15px;
+}
+
+.gallery-carousel .carousel-control-prev:hover,
+.gallery-carousel .carousel-control-next:hover {
+    background: rgba(212, 175, 55, 0.25);
+
+    opacity: 1;
+}
+
+
+/* Gallery Footer */
+
+.gallery-modal-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    padding: 15px 30px;
+
+    color: #a1a1aa;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    font-size: 0.8rem;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 767.98px) {
+
+    .gallery-modal-header {
+        padding: 15px;
+    }
+
+    .gallery-slide {
+        padding: 10px 5px;
+    }
+
+    .gallery-carousel .carousel-control-prev,
+    .gallery-carousel .carousel-control-next {
+        width: 36px;
+        height: 36px;
+
+        font-size: 1rem;
+    }
+
+    .gallery-carousel .carousel-control-prev {
+        left: 5px;
+    }
+
+    .gallery-carousel .carousel-control-next {
+        right: 5px;
+    }
+
+    .gallery-modal-footer {
+        justify-content: center;
+
+        padding: 12px;
+    }
+
+    .gallery-keyboard-hint {
+        display: none;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-thumbnail img,
+    .gallery-thumbnail-overlay {
+        transition: none;
+    }
+
+    .gallery-thumbnail:hover img {
+        transform: none;
+    }
+
+}

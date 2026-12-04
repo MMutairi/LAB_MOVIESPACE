@@ -1,0 +1,79 @@
+<div class="rating-summary">
+
+    <div class="rating-overview">
+
+        <div class="rating-average">
+
+            {% if movie.review_count %}
+
+                {{ movie.average_score|floatformat:1 }}
+
+            {% else %}
+
+                0.0
+
+            {% endif %}
+
+            <span>/ 5</span>
+
+        </div>
+
+        <div class="rating-average-icon">
+
+            <i class="bi bi-star-fill"></i>
+
+        </div>
+
+        <p class="rating-review-count">
+
+            Based on {{ movie.review_count }}
+            review{{ movie.review_count|pluralize }}
+
+        </p>
+
+    </div>
+
+
+    <div class="rating-distribution">
+
+        {% for rating in rating_distribution %}
+
+            <div class="rating-distribution-row">
+
+                <div class="rating-distribution-label">
+
+                    {{ rating.score }}
+
+                    <i class="bi bi-star-fill"></i>
+
+                </div>
+
+                <div
+                    class="rating-progress"
+                    role="progressbar"
+                    aria-label="{{ rating.score }} star reviews"
+                    aria-valuenow="{{ rating.percentage|floatformat:'2u' }}"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+
+                    <div
+                        class="rating-progress-fill"
+                        style="width: {{ rating.percentage|floatformat:'2u' }}%;">
+
+                    </div>
+
+                </div>
+
+                <span class="rating-distribution-count">
+
+                    {{ rating.count }}
+
+                </span>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>

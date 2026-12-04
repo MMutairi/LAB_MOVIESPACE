@@ -1,0 +1,105 @@
+{% url 'actors:actor_detail' cast.actor.pk as actor_url %}
+
+<article class="cast-card">
+
+
+
+    {% if actor_url %}
+
+        <a href="{{ actor_url }}"
+           class="cast-card-image"
+           aria-label="View {{ cast.actor.name }} profile">
+
+    {% else %}
+
+        <div class="cast-card-image">
+
+    {% endif %}
+
+
+        {% if cast.actor.avatar %}
+
+            <img
+                src="{{ cast.actor.avatar.url }}"
+                alt="{{ cast.actor.name }}"
+                loading="lazy"
+                decoding="async">
+
+        {% else %}
+
+            <div class="cast-image-placeholder">
+
+                <i class="bi bi-person"></i>
+
+            </div>
+
+        {% endif %}
+
+
+        {% if actor_url %}
+
+            <span class="cast-card-overlay">
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </span>
+
+        {% endif %}
+
+
+    {% if actor_url %}
+
+        </a>
+
+    {% else %}
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="cast-card-content">
+
+        <h3 class="cast-actor-name">
+
+            {% if actor_url %}
+
+                <a href="{{ actor_url }}">
+
+                    {{ cast.actor.name }}
+
+                </a>
+
+            {% else %}
+
+                {{ cast.actor.name }}
+
+            {% endif %}
+
+        </h3>
+
+
+        <span class="cast-character-name">
+
+            {{ cast.character_name }}
+
+        </span>
+
+
+        {% if actor_url %}
+
+            <a
+                href="{{ actor_url }}"
+                class="cast-profile-link">
+
+                View Profile
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</article>
