@@ -288,17 +288,30 @@ def movie_detail(request, pk):
 
     reviews = movie.reviews.all()
 
-    rating_counts = {
-        row["score"]: row["review_count"]
-        for row in reviews.values("score").annotate(
-            review_count=Count("id"),
-        )
-    }
+    rating_counts = dict(
+        reviews.order_by()
+        .values("score")
+        .annotate(total=Count("pk"))
+        .values_list("score", "total")
+    )
 
-    rating_distribution = {
-        score: rating_counts.get(score, 0)
-        for score in range(1, 6)
-    }
+    rating_distribution = []
+
+    for score in range(5, 0, -1):
+
+        count = rating_counts.get(score, 0)
+
+        percentage = (
+            count / movie.review_count * 100
+            if movie.review_count
+            else 0
+        )
+
+        rating_distribution.append({
+            "score": score,
+            "count": count,
+            "percentage": round(percentage, 2),
+        })
 
     category_ids = movie.categories.values_list(
         "pk",
