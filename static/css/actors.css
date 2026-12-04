@@ -1,0 +1,64 @@
+.actors-catalog .actor-grid > * {
+    flex: 0 0 auto;
+    width: calc(100% / 3);
+}
+
+.actor-grid .actor-card {
+    height: 100%;
+}
+
+.actors-catalog .actor-card-body {
+    min-width: 0;
+}
+
+.actors-catalog .actor-card-name,
+.actors-catalog .actor-card-profession,
+.actors-catalog .actor-card-nationality {
+    overflow-wrap: anywhere;
+}
+
+.actors-catalog .actor-card-media {
+    aspect-ratio: 3 / 4;
+}
+
+.actors-catalog .actor-card-avatar {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 767.98px) {
+
+    .actors-catalog .actor-grid > * {
+        width: 50%;
+    }
+
+    .actors-catalog .actor-card-body {
+        padding: 12px;
+    }
+
+    .actors-catalog .actor-card-stats {
+        gap: 5px;
+    }
+
+    .actors-catalog .actor-card-stat span {
+        font-size: 0.65rem;
+    }
+
+}
+
+
+@media (max-width: 359.98px) {
+
+    .actors-catalog .actor-grid > * {
+        width: 100%;
+    }
+
+}

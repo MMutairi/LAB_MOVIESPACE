@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block title %}
+
+    Actors | MovieSpace
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/catalog.css' %}">
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/actors.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+    {% include 'components/page_hero.html' with icon="bi-people-fill" eyebrow="MEET THE TALENT" title="Explore Actors" description="Discover extraordinary actors, explore their careers and celebrate their achievements in cinema." only %}
+    <section class="catalog-section actors-catalog">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-3">
+
+                    {% include 'actors/components/actor_filters.html' %}
+
+                </div>
+
+                <div class="col-lg-9">
+
+                    <div class="catalog-content">
+
+                        <div class="catalog-header">
+
+                            <div>
+
+                                <span class="catalog-eyebrow">
+
+                                    TALENT COLLECTION
+
+                                </span>
+
+                                <h2 class="catalog-title">
+
+                                    All Actors
+
+                                </h2>
+
+                                <p class="catalog-description">
+
+                                    Showing {{ total_results }}
+
+                                    of {{ total_actors }} actors
+
+                                </p>
+
+                            </div>
+
+                            <div class="catalog-result-count">
+
+                                <i class="bi bi-people-fill"
+                                   aria-hidden="true"></i>
+
+                                {{ total_results }}
+
+                                actor{{ total_results|pluralize }}
+
+                            </div>
+
+                        </div>
+
+                        {% if query %}
+
+                            <div class="catalog-search-result">
+
+                                <i class="bi bi-search"
+                                   aria-hidden="true"></i>
+
+                                Search results for
+
+                                <strong>
+
+                                    "{{ query }}"
+
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+                        {% url 'actors:actor_list' as reset_url %}
+
+                        {% include 'components/actor_grid.html' with actors=actors empty_title="No actors found" empty_description="Try changing your search or clearing the selected filters." action_url=reset_url action_text="Clear Filters" %}
+
+                        {% include 'components/pagination.html' with page_obj=page_obj page_range=page_range item_name="actors" %}
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+{% endblock %}

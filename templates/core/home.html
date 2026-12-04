@@ -68,27 +68,7 @@
                 {% include 'components/section_heading.html' with eyebrow="CELEBRATING TALENT" title="Award-Winning Actors" description="Meet the remarkable talents behind unforgettable performances." link_url=actors_url link_text="All Actors" only %}
 
 
-                {% if top_actors %}
-
-                    <div class="row g-4 justify-content-center">
-
-                        {% for actor in top_actors %}
-
-                            <div class="col-6 col-lg-4" data-reveal>
-
-                                {% include 'components/actor_card.html' with actor=actor only %}
-
-                            </div>
-
-                        {% endfor %}
-
-                    </div>
-
-                {% else %}
-
-                    {% include 'components/empty_state.html' with icon="bi-people" title="No Actors Available" description="Discover talented actors as our collection grows." only %}
-
-                {% endif %}
+                {% include 'components/actor_grid.html' with actors=top_actors grid_class="justify-content-center" column_class="col-6 col-lg-4" empty_title="No Actors Available" empty_description="Discover talented actors as our collection grows." only %}
 
             </div>
 

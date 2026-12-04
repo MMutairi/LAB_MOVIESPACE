@@ -1,0 +1,23 @@
+{% if actors %}
+
+    <div class="row g-4 actor-grid {{ grid_class|default:'' }}">
+
+        {% for actor in actors %}
+
+            <div
+                class="{{ column_class|default:'col-6 col-md-4 col-xl-3' }}"
+                data-reveal>
+
+                {% include 'components/actor_card.html' with actor=actor only %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    {% include 'components/empty_state.html' with icon="bi-people" title=empty_title|default:"No actors found" description=empty_description|default:"There are no actors available at the moment." action_url=action_url action_text=action_text only %}
+
+{% endif %}
