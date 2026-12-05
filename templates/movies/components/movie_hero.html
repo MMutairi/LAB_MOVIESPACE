@@ -97,7 +97,7 @@
 
                         <div class="movie-detail-categories">
 
-                            {% include 'components/category_badges.html' with movie=movie only %}
+                            {% include 'components/category_badges.html' with categories=movie.categories.all only %}
 
                         </div>
 

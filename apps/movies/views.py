@@ -259,6 +259,7 @@ def movie_detail(request, pk):
                     "movies:movie_detail",
                     kwargs={"pk": movie.pk},
                 )
+                + "#reviews"
             )
 
         messages.error(
