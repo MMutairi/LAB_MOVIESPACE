@@ -1,0 +1,218 @@
+<section class="actor-detail-hero">
+
+    <div class="actor-hero-backdrop">
+
+        {% if actor.avatar %}
+
+            <img
+                src="{{ actor.avatar.url }}"
+                alt=""
+                class="actor-backdrop-image">
+
+        {% endif %}
+
+    </div>
+
+    <div class="actor-hero-overlay"></div>
+
+
+    <div class="container actor-hero-container">
+
+        <div class="row align-items-center g-4 g-lg-5">
+
+
+            <div class="col-md-4 col-lg-3">
+
+                <div class="actor-detail-avatar"
+                     data-reveal>
+
+                    {% if actor.avatar %}
+
+                        <img
+                            src="{{ actor.avatar.url }}"
+                            alt="{{ actor.name }}"
+                            class="img-fluid"
+                            fetchpriority="high">
+
+                    {% else %}
+
+                        <div class="actor-avatar-placeholder">
+
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-8 col-lg-9">
+
+                <div class="actor-hero-information"
+                     data-reveal>
+
+                    <span class="actor-hero-eyebrow">
+
+                        <i class="bi bi-person-video3"></i>
+
+                        BEHIND THE TALENT
+
+                    </span>
+
+                    <h1 class="actor-detail-name">
+
+                        {{ actor.name }}
+
+                    </h1>
+
+
+                    {% if actor.full_name and actor.full_name != actor.name %}
+
+                        <p class="actor-detail-full-name">
+
+                            {{ actor.full_name }}
+
+                        </p>
+
+                    {% endif %}
+
+
+
+                    <div class="actor-detail-meta">
+
+                        <span>
+
+                            <i class="bi bi-globe2"></i>
+
+                            {{ actor.nationality }}
+
+                        </span>
+
+                        {% if actor.profession %}
+
+                            <span>
+
+                                <i class="bi bi-briefcase"></i>
+
+                                {{ actor.profession }}
+
+                            </span>
+
+                        {% endif %}
+
+                        {% if actor.age != None %}
+
+                            <span>
+
+                                <i class="bi bi-calendar3"></i>
+
+                                {% if actor.date_of_death %}
+
+                                    Aged {{ actor.age }}
+
+                                {% else %}
+
+                                    {{ actor.age }} years old
+
+                                {% endif %}
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Career Statistics -->
+
+                    <div class="actor-hero-stats">
+
+                        <div class="actor-hero-stat">
+
+                            <i class="bi bi-film"></i>
+
+                            <strong>{{ actor.movie_count }}</strong>
+
+                            <span>Movies</span>
+
+                        </div>
+
+                        <div class="actor-hero-stat">
+
+                            <i class="bi bi-trophy-fill"></i>
+
+                            <strong>{{ actor.award_wins }}</strong>
+
+                            <span>Awards Won</span>
+
+                        </div>
+
+                        <div class="actor-hero-stat">
+
+                            <i class="bi bi-award"></i>
+
+                            <strong>{{ actor.nomination_count }}</strong>
+
+                            <span>Nominations</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Hero Actions -->
+
+                    <div class="actor-hero-actions">
+
+                        {% if filmography %}
+
+                            <a
+                                href="#filmography"
+                                class="btn-gold">
+
+                                <i class="bi bi-film"></i>
+
+                                Explore Filmography
+
+                            </a>
+
+                        {% endif %}
+
+                        {% if awards %}
+
+                            <a
+                                href="#awards"
+                                class="btn-outline-gold">
+
+                                <i class="bi bi-trophy"></i>
+
+                                View Awards
+
+                            </a>
+
+                        {% endif %}
+
+                        <a
+                            href="{% url 'actors:actor_list' %}"
+                            class="btn-outline-gold">
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            All Actors
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

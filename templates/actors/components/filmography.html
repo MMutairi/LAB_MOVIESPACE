@@ -1,0 +1,78 @@
+<section
+    id="filmography"
+    class="actor-filmography-section">
+
+    <div class="container">
+
+        {% url 'movies:movie_list' as movies_url %}
+
+
+        <div data-reveal>
+
+            {% include 'components/section_heading.html' with eyebrow="A CAREER IN CINEMA" title="Filmography" description="Explore the movies and memorable characters that define this actor's career." link_url=movies_url link_text="All Movies" only %}
+
+        </div>
+
+
+        {% if filmography %}
+
+            <div class="row g-4 actor-filmography-grid">
+
+                {% for entry in filmography %}
+
+                    <div
+                        class="col-6 col-md-4 col-xl-3"
+                        data-reveal>
+
+                        <div class="filmography-item">
+
+
+                            {% include 'components/movie_card.html' with movie=entry.movie only %}
+
+                            <div class="filmography-characters">
+
+                                <span class="filmography-character-label">
+
+                                    <i class="bi bi-person-video3"></i>
+
+                                    Character{{ entry.characters|pluralize }}
+
+                                </span>
+
+                                {% for character in entry.characters %}
+
+                                    <span class="filmography-character-name">
+
+                                        {{ character }}
+
+                                    </span>
+
+                                {% empty %}
+
+                                    <span class="text-muted">
+
+                                        Not specified
+
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            {% include 'components/empty_state.html' with icon="bi-film" title="No movies available" description="Movies featuring this actor will appear here." action_url=movies_url action_text="Explore Movies" only %}
+
+        {% endif %}
+
+    </div>
+
+</section>

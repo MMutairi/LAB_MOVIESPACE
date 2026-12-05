@@ -1,0 +1,68 @@
+<section
+    id="awards"
+    class="actor-awards-section">
+
+    <div class="container">
+
+        <div data-reveal>
+
+            {% include 'components/section_heading.html' with eyebrow="RECOGNIZING EXCELLENCE" title="Awards & Nominations" description="Celebrate the achievements and recognition earned throughout this actor's career." only %}
+
+        </div>
+
+        <div class="row g-4 actor-awards-stats">
+
+            <div class="col-6 col-md-4"
+                 data-reveal>
+
+                {% include 'components/stat_card.html' with icon="bi-film" value=actor.movie_count label="Movies" only %}
+
+            </div>
+
+            <div class="col-6 col-md-4"
+                 data-reveal>
+
+                {% include 'components/stat_card.html' with icon="bi-trophy-fill" value=actor.award_wins label="Awards Won" only %}
+
+            </div>
+
+            <div class="col-12 col-md-4"
+                 data-reveal>
+
+                {% include 'components/stat_card.html' with icon="bi-award-fill" value=actor.nomination_count label="Nominations" only %}
+
+            </div>
+
+        </div>
+
+        {% if awards %}
+
+            <div class="actor-awards-list">
+
+                <h3 class="actor-awards-subtitle">
+
+                    Career Achievements
+
+                </h3>
+
+                {% for award in awards %}
+
+                    {% include 'components/award_card.html' with award=award show_movie=True only %}
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="actor-awards-empty">
+
+                {% include 'components/empty_state.html' with icon="bi-trophy" title="No awards recorded" description="Career awards and nominations will appear here when available." only %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>

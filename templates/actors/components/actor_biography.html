@@ -1,0 +1,104 @@
+<section
+    id="biography"
+    class="actor-biography-section">
+
+    <div class="container">
+
+        <div class="row g-4 g-lg-5">
+
+
+            <div class="col-lg-8"
+                 data-reveal>
+
+                {% include 'components/section_heading.html' with eyebrow="THE PERSON BEHIND THE ROLES" title="Biography" description="Discover the life and career behind the talent." only %}
+
+                <div class="actor-biography-content">
+
+                    {% if actor.bio %}
+
+                        {{ actor.bio|linebreaks }}
+
+                    {% else %}
+
+                        <p class="text-muted">
+
+                            No biography is currently available.
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4"
+                 data-reveal>
+
+                <aside class="actor-personal-information">
+
+                    <h2 class="actor-information-title">
+
+                        <i class="bi bi-person-vcard"></i>
+
+                        Personal Information
+
+                    </h2>
+
+
+                    <dl class="actor-information-list">
+
+
+                        {% include 'components/information_item.html' with icon="bi-person" label="Full Name" value=actor.full_name|default:actor.name only %}
+
+
+                        {% include 'components/information_item.html' with icon="bi-calendar-event" label="Date of Birth" value=actor.date_of_birth|date:"F j, Y" only %}
+
+
+                        {% if actor.date_of_death %}
+
+                            {% include 'components/information_item.html' with icon="bi-calendar-x" label="Date of Death" value=actor.date_of_death|date:"F j, Y" only %}
+
+                        {% endif %}
+
+                        {% if actor.age != None %}
+
+                            {% if actor.date_of_death %}
+
+                                {% include 'components/information_item.html' with icon="bi-clock-history" label="Age at Death" value=actor.age only %}
+
+                            {% else %}
+
+                                {% include 'components/information_item.html' with icon="bi-clock-history" label="Age" value=actor.age only %}
+
+                            {% endif %}
+
+                        {% endif %}
+
+
+                        {% include 'components/information_item.html' with icon="bi-geo-alt" label="Birthplace" value=actor.birthplace only %}
+
+
+                        {% include 'components/information_item.html' with icon="bi-globe2" label="Nationality" value=actor.nationality only %}
+
+
+                        {% if actor.gender %}
+
+                            {% include 'components/information_item.html' with icon="bi-person" label="Gender" value=actor.get_gender_display only %}
+
+                        {% endif %}
+
+                        {% include 'components/information_item.html' with icon="bi-briefcase" label="Profession" value=actor.profession only %}
+
+                    </dl>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

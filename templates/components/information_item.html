@@ -1,0 +1,18 @@
+<div class="information-item">
+
+    {% if icon %}
+
+        <i class="bi {{ icon }}"
+           aria-hidden="true"></i>
+
+    {% endif %}
+
+    <div>
+
+        <dt>{{ label }}</dt>
+
+        <dd>{{ value|default:"Not available" }}</dd>
+
+    </div>
+
+</div>

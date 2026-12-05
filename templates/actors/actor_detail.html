@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block title %}
+
+    {{ actor.name }} | MovieSpace
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/actors.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="actor-detail-page">
+
+
+        {% include 'actors/components/actor_hero.html' %}
+
+        {% include 'actors/components/actor_biography.html' %}
+
+        {% include 'actors/components/filmography.html' %}
+
+        {% include 'actors/components/actor_awards.html' %}
+
+
+    </div>
+
+{% endblock %}

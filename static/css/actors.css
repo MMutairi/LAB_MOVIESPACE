@@ -62,3 +62,615 @@
     }
 
 }
+/* ==========================================
+   ACTOR DETAIL PAGE
+   ========================================== */
+
+.actor-detail-page {
+    overflow-x: clip;
+}
+
+.actor-detail-page section[id] {
+    scroll-margin-top: 100px;
+}
+
+
+/* ==========================================
+   CINEMATIC HERO
+   ========================================== */
+
+.actor-detail-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    min-height: 600px;
+    padding: 100px 0 60px;
+
+    background: #090b10;
+    color: #ffffff;
+
+    isolation: isolate;
+    overflow: hidden;
+}
+
+
+/* Background */
+
+.actor-hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    overflow: hidden;
+}
+
+.actor-backdrop-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 25%;
+
+    filter: blur(35px);
+    transform: scale(1.15);
+
+    opacity: 0.45;
+}
+
+.actor-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            to top,
+            #090b10,
+            rgba(9, 11, 16, 0.25)
+        ),
+        linear-gradient(
+            to right,
+            rgba(9, 11, 16, 0.85),
+            rgba(9, 11, 16, 0.2)
+        );
+}
+
+.actor-hero-container {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================
+   ACTOR AVATAR
+   ========================================== */
+
+.actor-detail-avatar {
+    aspect-ratio: 3 / 4;
+
+    background: #161b22;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.actor-detail-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+.actor-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: #94a3b8;
+    font-size: 5rem;
+}
+
+
+/* ==========================================
+   ACTOR HERO INFORMATION
+   ========================================== */
+
+.actor-hero-information {
+    min-width: 0;
+}
+
+.actor-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 18px;
+
+    color: #eab308;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.actor-detail-name {
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+
+    overflow-wrap: anywhere;
+
+    text-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.4);
+}
+
+.actor-detail-full-name {
+    margin-bottom: 22px;
+
+    color: #a1a1aa;
+
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* Actor Metadata */
+
+.actor-detail-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    margin-bottom: 30px;
+
+    color: #d1d5db;
+
+    font-size: 0.9rem;
+}
+
+.actor-detail-meta span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.actor-detail-meta i {
+    color: #eab308;
+}
+
+
+/* ==========================================
+   CAREER STATISTICS
+   ========================================== */
+
+.actor-hero-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.actor-hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 22px 12px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.actor-hero-stat:hover {
+    transform: translateY(-4px);
+    border-color: #eab308;
+}
+
+.actor-hero-stat i {
+    color: #eab308;
+    font-size: 1.5rem;
+}
+
+.actor-hero-stat strong {
+    color: #ffffff;
+
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.actor-hero-stat span {
+    color: #a1a1aa;
+    font-size: 0.8rem;
+}
+
+
+/* Hero Actions */
+
+.actor-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.actor-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 48px;
+    padding: 12px 22px;
+}
+
+.actor-hero-actions .btn-outline-gold {
+    color: #eab308;
+    border-color: #eab308;
+}
+
+.actor-hero-actions .btn-outline-gold:hover {
+    background: #eab308;
+    color: #090b10;
+}
+
+
+/* ==========================================
+   BIOGRAPHY
+   ========================================== */
+
+.actor-biography-section {
+    padding: 75px 0;
+}
+
+.actor-biography-content {
+    color: var(--text-muted);
+
+    font-size: 1rem;
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+}
+
+.actor-biography-content p {
+    margin-bottom: 20px;
+}
+
+.actor-biography-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Personal Information */
+
+.actor-personal-information {
+    padding: 25px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.actor-information-title {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+
+    color: var(--text-main);
+
+    border-bottom: 1px solid var(--border-color);
+
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.actor-information-title i {
+    color: var(--primary);
+}
+
+.actor-information-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+    margin: 0;
+}
+
+.actor-information-list .information-item {
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.actor-information-list .information-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+
+/* ==========================================
+   FILMOGRAPHY
+   ========================================== */
+
+.actor-filmography-section {
+    padding: 75px 0;
+
+    background: var(--surface-secondary);
+
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.filmography-item {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+.filmography-item .movie-card {
+    flex: 1;
+    height: auto;
+
+    border: 0;
+    border-radius: 0;
+}
+
+.filmography-item .movie-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.filmography-characters {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+    padding: 18px;
+
+    background: var(--surface-secondary);
+
+    border-top: 1px solid var(--border-color);
+}
+
+.filmography-character-label {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.filmography-character-name {
+    color: var(--primary);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   AWARDS AND NOMINATIONS
+   ========================================== */
+
+.actor-awards-section {
+    padding: 75px 0;
+}
+
+.actor-awards-stats {
+    max-width: 900px;
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.actor-awards-stats .stat-card {
+    height: 100%;
+}
+
+.actor-awards-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.actor-awards-subtitle {
+    margin-bottom: 10px;
+
+    color: var(--text-main);
+
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.actor-awards-empty {
+    margin-top: 35px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 991.98px) {
+
+    .actor-detail-hero {
+        min-height: 500px;
+        padding: 70px 0 45px;
+    }
+
+    .actor-hero-stats {
+        gap: 10px;
+    }
+
+    .actor-hero-stat {
+        padding: 15px 8px;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .actor-detail-hero {
+        min-height: auto;
+        padding: 50px 0 35px;
+    }
+
+    .actor-detail-avatar {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+
+    .actor-hero-information {
+        text-align: center;
+    }
+
+    .actor-detail-name {
+        font-size: 2.5rem;
+        letter-spacing: -1px;
+    }
+
+    .actor-detail-full-name {
+        font-size: 0.9rem;
+    }
+
+    .actor-detail-meta,
+    .actor-hero-actions {
+        justify-content: center;
+    }
+
+    .actor-detail-meta {
+        gap: 12px;
+        font-size: 0.8rem;
+    }
+
+    .actor-hero-stats {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .actor-hero-stat strong {
+        font-size: 1.5rem;
+    }
+
+    .actor-hero-stat span {
+        font-size: 0.7rem;
+    }
+
+    .actor-hero-actions a {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+
+    .actor-biography-section,
+    .actor-filmography-section,
+    .actor-awards-section {
+        padding: 40px 0;
+    }
+
+    .actor-biography-content {
+        font-size: 0.9rem;
+    }
+
+    .actor-personal-information {
+        padding: 20px;
+    }
+
+    .filmography-characters {
+        padding: 12px;
+    }
+
+    .filmography-character-name {
+        font-size: 0.8rem;
+    }
+
+}
+
+
+@media (max-width: 359.98px) {
+
+    .actor-hero-actions {
+        flex-direction: column;
+    }
+
+    .actor-filmography-grid > * {
+        width: 100%;
+    }
+
+    .actor-hero-stat span {
+        font-size: 0.65rem;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .actor-hero-stat {
+        transition: none;
+    }
+
+    .actor-hero-stat:hover {
+        transform: none;
+    }
+
+}
