@@ -167,6 +167,8 @@
 
                     <div class="actor-hero-actions">
 
+                        {% include 'components/management_actions.html' with record_type="actor" record_id=actor.pk only %}
+
                         {% if filmography %}
 
                             <a

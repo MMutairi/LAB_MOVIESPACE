@@ -1,0 +1,42 @@
+{% url 'management:dashboard' as management_url %}
+
+<div class="d-flex flex-wrap gap-2 management-actions">
+
+    {% if record_id %}
+
+        <a
+            href="{{ management_url }}?action={{ record_type }}-edit&pk={{ record_id }}"
+            class="btn-outline-gold">
+
+            <i class="bi bi-pencil-square"></i>
+
+            Edit {{ record_type|title }}
+
+        </a>
+
+
+        <a
+            href="{{ management_url }}?action={{ record_type }}-delete&pk={{ record_id }}"
+            class="btn btn-outline-danger">
+
+            <i class="bi bi-trash3"></i>
+
+            Delete {{ record_type|title }}
+
+        </a>
+
+    {% else %}
+
+        <a
+            href="{{ management_url }}?action={{ record_type }}-add"
+            class="btn-gold">
+
+            <i class="bi bi-plus-lg"></i>
+
+            Add {{ record_type|title }}
+
+        </a>
+
+    {% endif %}
+
+</div>

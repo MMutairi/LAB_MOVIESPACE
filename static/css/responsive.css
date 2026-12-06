@@ -680,3 +680,47 @@ video {
     }
 
 }
+
+/* ==========================================
+   CENTERED DESKTOP NAVBAR
+   ========================================== */
+
+@media (min-width: 992px) {
+
+    .site-navbar > .container {
+        display: grid;
+
+        grid-template-columns: 1fr auto 1fr;
+
+        align-items: center;
+    }
+
+    .site-navbar .navbar-brand {
+        grid-column: 1;
+
+        justify-self: start;
+
+        margin-right: 0;
+    }
+
+    .site-navbar .navbar-collapse {
+        display: contents !important;
+    }
+
+    .site-navbar .navbar-nav {
+        grid-column: 2;
+
+        justify-self: center;
+
+        align-items: center;
+
+        margin: 0 !important;
+    }
+
+    .site-navbar .navbar-actions {
+        grid-column: 3;
+
+        justify-self: end;
+    }
+
+}

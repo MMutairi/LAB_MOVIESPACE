@@ -1,10 +1,11 @@
 {% if movies %}
 
-    <div class="row g-4 movie-grid">
+    <div class="row g-4 movie-grid justify-content-center">
 
         {% for movie in movies %}
 
-            <div class="col-6 col-md-4 col-xl-3" data-reveal>
+            <div class="col-6 col-md-4 col-xl-3"
+                 data-reveal>
 
                 {% include 'components/movie_card.html' with movie=movie only %}
 

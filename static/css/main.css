@@ -2721,3 +2721,34 @@ a.pagination-link:focus-visible {
 
     overflow-wrap: anywhere;
 }
+
+/* ==========================================
+   MANAGEMENT ACTION SHORTCUTS
+   ========================================== */
+
+.management-actions {
+    margin: 15px 0;
+}
+
+.management-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 10px 18px;
+
+    font-size: 0.85rem;
+}
+
+@media (max-width: 767.98px) {
+
+    .movie-hero-actions .management-actions,
+    .actor-hero-actions .management-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+}

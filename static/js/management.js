@@ -1312,4 +1312,98 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+    // MANAGEMENT SHORTCUTS
+
+    function handleManagementShortcut() {
+
+        const url = new URL(window.location.href);
+
+        const action = url.searchParams.get("action");
+        const pk = url.searchParams.get("pk") || "";
+
+        const allowedActions = [
+            "movie-add",
+            "movie-edit",
+            "movie-delete",
+            "actor-add",
+            "actor-edit",
+            "actor-delete"
+        ];
+
+        if (!allowedActions.includes(action)) {
+            return;
+        }
+
+        if (
+            !action.endsWith("-add") &&
+            !/^[1-9]\d*$/.test(pk)
+        ) {
+            return;
+        }
+
+        const buttons = document.querySelectorAll(
+            "[data-shortcut-action]"
+        );
+
+        const button = Array.from(buttons).find(
+            item => {
+
+                return (
+                    item.dataset.shortcutAction === action &&
+                    (item.dataset.shortcutPk || "") ===
+                    (action.endsWith("-add") ? "" : pk)
+                );
+
+            }
+        );
+
+        // Prevent reopening the modal on refresh.
+
+        url.searchParams.delete("action");
+        url.searchParams.delete("pk");
+
+        window.history.replaceState(
+            window.history.state,
+            "",
+            url
+        );
+
+        if (!button) {
+
+            showNotification(
+                "The requested record was not found.",
+                "error"
+            );
+
+            return;
+        }
+
+        const tabId = action.startsWith("actor-")
+            ? "actors-tab"
+            : "movies-tab";
+
+        const tab = document.getElementById(tabId);
+
+        if (tab && !tab.classList.contains("active")) {
+
+            tab.addEventListener(
+                "shown.bs.tab",
+                () => button.click(),
+                { once: true }
+            );
+
+            bootstrap.Tab
+                .getOrCreateInstance(tab)
+                .show();
+
+        } else {
+
+            button.click();
+
+        }
+
+    }
+
+    handleManagementShortcut();
+
 });

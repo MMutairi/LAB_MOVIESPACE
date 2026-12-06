@@ -6,76 +6,27 @@
              data-reveal>
 
             {% include 'components/section_heading.html' with eyebrow="ABOUT THE MOVIE" title="Storyline" description="Discover the story behind the movie." only %}
+
             <div class="movie-storyline">
 
                 {{ movie.description|linebreaks }}
 
             </div>
 
+
             <dl class="movie-information-grid">
 
-                <div class="movie-information-item">
+                {% include 'components/information_item.html' with icon="bi-person-video3" label="Director" value=movie.director extra_class="movie-information-item" only %}
 
-                    <i class="bi bi-person-video3"></i>
+                {% include 'components/information_item.html' with icon="bi-calendar3" label="Release Year" value=movie.release_year extra_class="movie-information-item" only %}
 
-                    <div>
+                {% with duration=movie.duration|stringformat:"s"|add:" minutes" %}
 
-                        <dt>Director</dt>
+                    {% include 'components/information_item.html' with icon="bi-clock-history" label="Duration" value=duration extra_class="movie-information-item" only %}
 
-                        <dd>{{ movie.director }}</dd>
+                {% endwith %}
 
-                    </div>
-
-                </div>
-
-
-                <div class="movie-information-item">
-
-                    <i class="bi bi-calendar3"></i>
-
-                    <div>
-
-                        <dt>Release Year</dt>
-
-                        <dd>{{ movie.release_year }}</dd>
-
-                    </div>
-
-                </div>
-
-
-                <div class="movie-information-item">
-
-                    <i class="bi bi-clock-history"></i>
-
-                    <div>
-
-                        <dt>Duration</dt>
-
-                        <dd>{{ movie.duration }} minutes</dd>
-
-                    </div>
-
-                </div>
-
-
-                <div class="movie-information-item">
-
-                    <i class="bi bi-shield-check"></i>
-
-                    <div>
-
-                        <dt>Age Rating</dt>
-
-                        <dd>
-
-                            {{ movie.get_age_rating_display }}
-
-                        </dd>
-
-                    </div>
-
-                </div>
+                {% include 'components/information_item.html' with icon="bi-shield-check" label="Age Rating" value=movie.get_age_rating_display extra_class="movie-information-item" only %}
 
             </dl>
 

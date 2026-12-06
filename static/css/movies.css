@@ -811,3 +811,22 @@
     }
 
 }
+
+/* ==========================================
+   MOVIE CATALOG ALIGNMENT
+   ========================================== */
+
+.movies-catalog .movie-grid {
+    justify-content: center;
+    align-items: stretch;
+}
+
+.movies-catalog .movie-grid > * {
+    display: flex;
+    min-width: 0;
+}
+
+.movies-catalog .movie-card {
+    width: 100%;
+    height: 100%;
+}

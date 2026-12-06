@@ -1,4 +1,4 @@
-<div class="information-item">
+<div class="information-item {{ extra_class|default:'' }}">
 
     {% if icon %}
 
@@ -11,7 +11,19 @@
 
         <dt>{{ label }}</dt>
 
-        <dd>{{ value|default:"Not available" }}</dd>
+        <dd>
+
+            {% if value == 0 %}
+
+                0
+
+            {% else %}
+
+                {{ value|default:"Not available" }}
+
+            {% endif %}
+
+        </dd>
 
     </div>
 

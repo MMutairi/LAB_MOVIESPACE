@@ -152,6 +152,8 @@
 
                         <div class="movie-hero-actions">
 
+                            {% include 'components/management_actions.html' with record_type="movie" record_id=movie.pk only %}
+
                             {% if trailer %}
 
                                 <a
