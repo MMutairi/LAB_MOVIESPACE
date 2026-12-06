@@ -16,7 +16,11 @@
 
             <h3 class="review-card-username">
 
-                MovieSpace Visitor
+                {% if review.text|slice:":12" == "Demo review:" %}
+                    Sample Review
+                {% else %}
+                    MovieSpace Visitor
+                {% endif %}
 
             </h3>
 
@@ -52,7 +56,11 @@
            aria-hidden="true"></i>
 
         <p>
-            {{ review.text }}
+            {% if review.text|slice:":12" == "Demo review:" %}
+                {{ review.text|slice:"12:" }}
+            {% else %}
+                {{ review.text }}
+            {% endif %}
         </p>
 
     </div>
