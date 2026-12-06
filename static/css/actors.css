@@ -674,3 +674,22 @@
     }
 
 }
+
+/* ==========================================
+   ACTOR CATALOG ALIGNMENT
+   ========================================== */
+
+.actors-catalog .actor-grid {
+    justify-content: center;
+    align-items: stretch;
+}
+
+.actors-catalog .actor-grid > * {
+    display: flex;
+    min-width: 0;
+}
+
+.actors-catalog .actor-card {
+    width: 100%;
+    height: 100%;
+}

@@ -1,0 +1,196 @@
+<aside class="filter-panel">
+
+    <div class="filter-panel-header">
+
+        <h2 class="filter-panel-title">
+            <i class="bi bi-sliders"></i>
+            Filter Actors
+        </h2>
+
+        <a href="{% url 'actors:actor_list' %}"
+           class="filter-reset-link">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Reset
+        </a>
+
+    </div>
+
+    <form method="get" class="actor-filter-form">
+
+        <!-- Search -->
+
+        <div class="filter-group">
+
+            <label for="actorSearch" class="filter-label">
+                <i class="bi bi-search"></i>
+                Search
+            </label>
+
+            <div class="input-group search-field">
+
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="search"
+                       id="actorSearch"
+                       name="q"
+                       class="form-control"
+                       placeholder="Search actors..."
+                       value="{{ query }}">
+
+            </div>
+
+        </div>
+
+        <!-- Nationality -->
+
+        <div class="filter-group">
+
+            <label for="nationality" class="filter-label">
+                <i class="bi bi-globe"></i>
+                Nationality
+            </label>
+
+            <select name="nationality"
+                    id="nationality"
+                    class="form-select">
+
+                <option value="">All Nationalities</option>
+
+                {% for nationality in nationalities %}
+
+                    <option value="{{ nationality }}"
+                        {% if selected_nationality == nationality %}selected{% endif %}>
+                        {{ nationality }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- Gender -->
+
+        <div class="filter-group">
+
+            <label for="gender" class="filter-label">
+                <i class="bi bi-person"></i>
+                Gender
+            </label>
+
+            <select name="gender"
+                    id="gender"
+                    class="form-select">
+
+                <option value="">All Genders</option>
+
+                {% for value, label in genders %}
+
+                    <option value="{{ value }}"
+                        {% if selected_gender == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- Profession -->
+
+        <div class="filter-group">
+
+            <label for="profession" class="filter-label">
+                <i class="bi bi-briefcase"></i>
+                Profession
+            </label>
+
+            <select name="profession"
+                    id="profession"
+                    class="form-select">
+
+                <option value="">All Professions</option>
+
+                {% for profession in professions %}
+
+                    <option value="{{ profession }}"
+                        {% if selected_profession == profession %}selected{% endif %}>
+                        {{ profession }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- Sorting -->
+
+        <div class="filter-group">
+
+            <label for="sort" class="filter-label">
+                <i class="bi bi-sort-down"></i>
+                Sort By
+            </label>
+
+            <select name="sort"
+                    id="sort"
+                    class="form-select">
+
+                <option value="name_asc"
+                    {% if selected_sort == 'name_asc' %}selected{% endif %}>
+                    Name (A-Z)
+                </option>
+
+                <option value="name_desc"
+                    {% if selected_sort == 'name_desc' %}selected{% endif %}>
+                    Name (Z-A)
+                </option>
+
+                <option value="most_awarded"
+                    {% if selected_sort == 'most_awarded' %}selected{% endif %}>
+                    Most Awarded
+                </option>
+
+                <option value="most_nominated"
+                    {% if selected_sort == 'most_nominated' %}selected{% endif %}>
+                    Most Nominated
+                </option>
+
+                <option value="most_movies"
+                    {% if selected_sort == 'most_movies' %}selected{% endif %}>
+                    Most Movies
+                </option>
+
+                <option value="recently_added"
+                    {% if selected_sort == 'recently_added' %}selected{% endif %}>
+                    Recently Added
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Actions -->
+
+        <div class="filter-actions">
+
+            <button type="submit" class="btn btn-gold">
+                <i class="bi bi-funnel"></i>
+                Apply Filters
+            </button>
+
+            <a href="{% url 'actors:actor_list' %}"
+               class="btn btn-outline-gold">
+                <i class="bi bi-x-circle"></i>
+                Clear Filters
+            </a>
+
+        </div>
+
+    </form>
+
+</aside>
