@@ -55,30 +55,30 @@ def actor_list(request):
 
     actors = get_actors_queryset()
 
-    if query:
+    filters = Q()
 
-        actors = actors.filter(
+    if query:
+        filters &= (
             Q(name__icontains=query)
             | Q(full_name__icontains=query)
         )
 
     if selected_nationality:
-
-        actors = actors.filter(
-            nationality__iexact=selected_nationality,
+        filters &= Q(
+            nationality__iexact=selected_nationality
         )
 
     if selected_gender in Actor.Gender.values:
-
-        actors = actors.filter(
-            gender=selected_gender,
+        filters &= Q(
+            gender=selected_gender
         )
 
     if selected_profession:
-
-        actors = actors.filter(
-            profession__iexact=selected_profession,
+        filters &= Q(
+            profession__iexact=selected_profession
         )
+
+    actors = actors.filter(filters)
 
     sorting_options = {
 

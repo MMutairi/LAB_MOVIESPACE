@@ -4,15 +4,14 @@ from django.db.models import Avg, Count, Exists, F, OuterRef, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_http_methods
+
 from .forms import ReviewForm
-from .models import Movie, Category
+from .models import Category, Movie
 from .utils import get_trailer_data
 
 
 @require_GET
 def movie_list(request):
-
-    # Get search and filter values
 
     query = request.GET.get("q", "").strip()
 
@@ -29,8 +28,6 @@ def movie_list(request):
     )
 
 
-    # Base queryset
-
     movies = Movie.objects.prefetch_related(
         "categories",
     ).annotate(
@@ -42,53 +39,39 @@ def movie_list(request):
     )
 
 
-    # Search by title or director
+    filters = Q()
 
     if query:
-
-        movies = movies.filter(
+        filters &= (
             Q(title__icontains=query)
             | Q(director__icontains=query)
         )
 
-
-    # Filter by multiple categories
-
     if selected_categories:
+        category_filter = Q()
 
-        category_matches = (
-            Movie.categories.through.objects.filter(
-                movie_id=OuterRef("pk"),
-                category__slug__in=selected_categories,
+        for category in selected_categories:
+            category_filter |= Q(
+                categories__slug=category
             )
-        )
 
-        movies = movies.filter(
-            Exists(category_matches)
-        )
-
-
-    # Filter by age rating
+        filters &= category_filter
 
     if selected_age_rating in Movie.AgeRating.values:
-
-        movies = movies.filter(
-            age_rating=selected_age_rating,
+        filters &= Q(
+            age_rating=selected_age_rating
         )
 
-
-    # Filter by release year
-
-    if selected_year.isascii() and selected_year.isdigit():  # noqa: SIM102
-
+    if selected_year.isascii() and selected_year.isdigit():
         if len(selected_year) == 4:
-
-            movies = movies.filter(
-                release_year=int(selected_year),
+            filters &= Q(
+                release_year=int(selected_year)
             )
 
+    movies = movies.filter(
+        filters
+    ).distinct()
 
-    # Movie sorting options
 
     sorting_options = {
 
@@ -135,8 +118,6 @@ def movie_list(request):
     }
 
 
-    # Apply sorting
-
     if selected_sort not in sorting_options:
         selected_sort = "newest"
 
@@ -145,12 +126,7 @@ def movie_list(request):
     )
 
 
-    # Available categories
-
     categories = Category.objects.all()
-
-
-    # Available release years
 
     release_years = Movie.objects.order_by(
         "-release_year",
@@ -159,8 +135,6 @@ def movie_list(request):
         flat=True,
     ).distinct()
 
-
-    # Pagination
 
     paginator = Paginator(movies, 12)
 
@@ -174,8 +148,6 @@ def movie_list(request):
         on_ends=1,
     )
 
-
-    # Template context
 
     context = {
 
@@ -217,8 +189,6 @@ def movie_list(request):
 @require_http_methods(["GET", "POST"])
 def movie_detail(request, pk):
 
-    # Get movie information
-
     movie = get_object_or_404(
         Movie.objects.prefetch_related(
             "categories",
@@ -233,8 +203,6 @@ def movie_detail(request, pk):
         ),
         pk=pk,
     )
-
-    # Review submission
 
     if request.method == "POST":
 
@@ -275,7 +243,7 @@ def movie_detail(request, pk):
         "actor",
     )
 
-    # Actor awards associated with this movie
+
 
     movie_awards = movie.actor_awards.select_related(
         "actor",
@@ -345,11 +313,7 @@ def movie_detail(request, pk):
         )[:4]
     )
 
-    # Trailer information
-
     trailer = get_trailer_data(movie.trailer_url)
-
-    # Template context
 
     context = {
         "movie": movie,
