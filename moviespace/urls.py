@@ -23,6 +23,7 @@ urlpatterns = [
     path("movies/", include("apps.movies.urls")),
     path("actors/", include("apps.actors.urls")),
     path("manage/", include("apps.management.urls")),
+    path("accounts/", include("apps.accounts.urls")),
 ]
 
 

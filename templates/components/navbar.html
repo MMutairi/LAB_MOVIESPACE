@@ -2,11 +2,9 @@
 
     <div class="container">
 
-
         <!-- Brand Logo -->
 
         {% include 'components/brand_logo.html' with is_navbar=True %}
-
 
         <!-- Mobile Menu Button -->
 
@@ -23,12 +21,10 @@
 
         </button>
 
-
         <!-- Navigation -->
 
         <div class="collapse navbar-collapse"
              id="mainNavbar">
-
 
             <ul class="navbar-nav mx-auto">
 
@@ -38,14 +34,19 @@
 
                 {% include 'components/navigation_link.html' with route_name='actors:actor_list' namespace='actors' link_icon='bi-people' link_label='Actors' is_navbar=True %}
 
-                {% include 'components/navigation_link.html' with route_name='management:dashboard' namespace='management' link_icon='bi-grid' link_label='Manage' is_navbar=True %}
+                {% if user.is_superuser %}
+
+                    {% include 'components/navigation_link.html' with route_name='management:dashboard' namespace='management' link_icon='bi-grid' link_label='Manage' is_navbar=True %}
+
+                {% endif %}
 
             </ul>
 
-
-            <!-- Theme Switcher -->
+            <!-- Navbar Actions -->
 
             <div class="navbar-actions">
+
+                <!-- Theme Switcher -->
 
                 <button
                     type="button"
@@ -58,6 +59,63 @@
                        class="bi bi-sun"></i>
 
                 </button>
+
+                <!-- Authentication -->
+
+                {% if user.is_authenticated %}
+
+                    <div class="navbar-user">
+
+                        {% if user.is_superuser %}
+
+                            <i class="bi bi-shield-check"></i>
+
+                        {% else %}
+
+                            <i class="bi bi-person-circle"></i>
+
+                        {% endif %}
+
+                        <span class="navbar-username">
+                            {{ user.first_name|default:user.username }}
+                        </span>
+
+                    </div>
+
+                    <form method="POST"
+                          action="{% url 'accounts:logout' %}"
+                          class="m-0">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-outline-gold btn-sm">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            Logout
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'accounts:login' %}"
+                       class="btn btn-outline-gold btn-sm">
+
+                        Login
+
+                    </a>
+
+                    <a href="{% url 'accounts:register' %}"
+                       class="btn btn-gold btn-sm">
+
+                        Register
+
+                    </a>
+
+                {% endif %}
 
             </div>
 

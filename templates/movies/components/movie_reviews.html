@@ -24,7 +24,15 @@
             <div class="col-lg-7"
                  data-reveal>
 
-                {% include 'movies/components/review_form.html' %}
+                {% if user.is_authenticated %}
+
+                    {% include 'movies/components/review_form.html' %}
+
+                {% else %}
+
+                    {% include 'movies/components/review_login_required.html' %}
+
+                {% endif %}
 
             </div>
 

@@ -47,7 +47,11 @@
 
                     {% include 'components/navigation_link.html' with route_name='actors:actor_list' namespace='actors' link_icon='bi-people' link_label='Actors' %}
 
-                    {% include 'components/navigation_link.html' with route_name='management:dashboard' namespace='management' link_icon='bi-grid' link_label='Manage' %}
+                    {% if user.is_superuser %}
+
+                        {% include 'components/navigation_link.html' with route_name='management:dashboard' namespace='management' link_icon='bi-grid' link_label='Manage' %}
+
+                    {% endif %}
 
                 </ul>
 

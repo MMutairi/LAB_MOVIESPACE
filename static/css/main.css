@@ -2752,3 +2752,42 @@ a.pagination-link:focus-visible {
     }
 
 }
+
+/* ==========================================
+    NAVBAR AUTHENTICATION
+   ========================================== */
+
+.navbar-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbar-actions .btn {
+    white-space: nowrap;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.navbar-user i {
+    color: var(--primary);
+    font-size: 1.25rem;
+}
+
+.navbar-username {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.navbar-actions .theme-toggle {
+    flex-shrink: 0;
+}

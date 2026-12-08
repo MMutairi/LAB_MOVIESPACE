@@ -1,0 +1,38 @@
+<div id="review-form"
+     class="review-login-required">
+
+    <div class="review-lock-icon">
+
+        <i class="bi bi-lock"></i>
+
+    </div>
+
+    <h3>Join the MovieSpace Community</h3>
+
+    <p>
+        Please log in or create an account
+        to rate this movie and share your review.
+    </p>
+
+    <div class="d-flex flex-wrap
+                justify-content-center gap-3">
+
+        <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}%23reviews"
+           class="btn btn-outline-gold">
+
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            Login
+
+        </a>
+
+        <a href="{% url 'accounts:register' %}"
+           class="btn btn-gold">
+
+            <i class="bi bi-person-plus me-2"></i>
+            Register
+
+        </a>
+
+    </div>
+
+</div>

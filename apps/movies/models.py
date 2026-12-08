@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
@@ -143,6 +144,14 @@ class Review(models.Model):
         related_name="reviews",
     )
 
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="reviews",
+        null=True,
+        blank=True,
+    )
+
     text = models.TextField()
 
     score = models.PositiveSmallIntegerField(
@@ -156,6 +165,15 @@ class Review(models.Model):
     created_at = models.DateTimeField(
         auto_now_add=True
     )
+
+    @property
+    def reviewer_name(self):
+        if self.user_id:
+            return (
+                self.user.get_full_name()
+                or self.user.username
+            )
+        return "MovieSpace Visitor"
 
     def __str__(self):
         return f"{self.movie.title} - {self.score}/5"

@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Exists, F, OuterRef, Q
 from django.shortcuts import get_object_or_404, redirect, render
@@ -206,6 +207,17 @@ def movie_detail(request, pk):
 
     if request.method == "POST":
 
+        if not request.user.is_authenticated:
+
+            messages.warning(
+                request,
+                "Please log in to submit a review."
+            )
+
+            return redirect_to_login(
+                request.path + "#reviews"
+            )
+
         review_form = ReviewForm(request.POST)
 
         if review_form.is_valid():
@@ -215,6 +227,7 @@ def movie_detail(request, pk):
             )
 
             review.movie = movie
+            review.user = request.user
             review.save()
 
             messages.success(
@@ -255,7 +268,10 @@ def movie_detail(request, pk):
 
     gallery_images = movie.gallery_images.all()
 
-    reviews = movie.reviews.all()
+    reviews = movie.reviews.select_related(
+        "user",
+        "movie",
+    )
 
     rating_counts = dict(
         reviews.order_by()

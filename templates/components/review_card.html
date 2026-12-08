@@ -16,13 +16,17 @@
 
             <h3 class="review-card-username">
 
-                {% if review.text|slice:":12" == "Demo review:" %}
-                    Sample Review
-                {% else %}
-                    MovieSpace Visitor
-                {% endif %}
+                {{ review.reviewer_name }}
 
             </h3>
+
+            {% if not review.user_id and review.text|slice:":12" == "Demo review:" %}
+
+                <span class="small text-muted">
+                    Sample Review
+                </span>
+
+            {% endif %}
 
             <time
                 class="review-card-date"

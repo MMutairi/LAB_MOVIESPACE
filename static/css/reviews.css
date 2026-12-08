@@ -462,3 +462,32 @@
     }
 
 }
+
+/* Authentication Required */
+
+.review-login-required {
+    padding: 40px 25px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.review-lock-icon {
+    font-size: 2.8rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.review-login-required h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.review-login-required p {
+    color: var(--text-muted);
+    max-width: 400px;
+    margin: 0 auto 25px;
+}
