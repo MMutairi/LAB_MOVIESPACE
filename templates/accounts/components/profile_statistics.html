@@ -1,0 +1,67 @@
+<div class="row g-3 mb-4">
+
+    <div class="col-6 col-lg-3">
+
+        <div class="profile-stat">
+
+            <i class="bi bi-chat-square-text"></i>
+
+            <strong>
+                {{ statistics.total_reviews }}
+            </strong>
+
+            <span>Reviews</span>
+
+        </div>
+
+    </div>
+
+    <div class="col-6 col-lg-3">
+
+        <div class="profile-stat">
+
+            <i class="bi bi-film"></i>
+
+            <strong>
+                {{ statistics.movies_reviewed }}
+            </strong>
+
+            <span>Movies Reviewed</span>
+
+        </div>
+
+    </div>
+
+    <div class="col-6 col-lg-3">
+
+        <div class="profile-stat">
+
+            <i class="bi bi-heart"></i>
+
+            <strong>
+                {{ statistics.total_favorites }}
+            </strong>
+
+            <span>Favorite Movies</span>
+
+        </div>
+
+    </div>
+
+    <div class="col-6 col-lg-3">
+
+        <div class="profile-stat">
+
+            <i class="bi bi-star"></i>
+
+            <strong>
+                {{ statistics.average_rating|default_if_none:0|floatformat:1 }}
+            </strong>
+
+            <span>Average Rating</span>
+
+        </div>
+
+    </div>
+
+</div>

@@ -88,7 +88,28 @@ class Movie(models.Model):
         return f"{self.title} ({self.release_year})"
 
     class Meta:
-        ordering = ["-release_year", "title", "id"]
+        ordering = [
+            "-release_year",
+            "title",
+            "id",
+        ]
+        indexes = [
+            models.Index(
+                fields=[
+                    "-release_year",
+                    "title",
+                    "id",
+                ],
+                name="movie_release_order_idx",
+            ),
+            models.Index(
+                fields=[
+                    "age_rating",
+                    "-release_year",
+                ],
+                name="movie_age_year_idx",
+            ),
+        ]
     gallery_images = None  # noqa: RUF012
 
 
@@ -167,19 +188,55 @@ class Review(models.Model):
     )
 
     @property
+    def public_reviewer_profile(self):
+        if not self.user_id:
+            return None
+        profile = getattr(
+            self.user,
+            "profile",
+            None,
+        )
+        if (
+            profile is not None
+            and profile.can_show_public_profile
+        ):
+            return profile
+        return None
+
+    @property
     def reviewer_name(self):
-        if self.user_id:
+        if not self.user_id:
+            return "MovieSpace Visitor"
+        if self.public_reviewer_profile:
             return (
                 self.user.get_full_name()
                 or self.user.username
             )
-        return "MovieSpace Visitor"
+        return "MovieSpace Member"
 
     def __str__(self):
         return f"{self.movie.title} - {self.score}/5"
 
     class Meta:
         ordering = ["-created_at", "-id"]  # noqa: RUF012
+
+        indexes = [
+            models.Index(
+                fields=[
+                    "-created_at",
+                    "-id",
+                ],
+                name="review_latest_idx",
+            ),
+            models.Index(
+                fields=[
+                    "movie",
+                    "-created_at",
+                    "-id",
+                ],
+                name="review_movie_latest_idx",
+            ),
+        ]
 
         constraints = [  # noqa: RUF012
             models.CheckConstraint(

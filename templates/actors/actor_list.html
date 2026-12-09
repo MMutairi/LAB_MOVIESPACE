@@ -81,7 +81,11 @@
 
                         </div>
 
-                        {% include 'components/management_actions.html' with record_type="actor" only %}
+                        {% if user.is_superuser %}
+
+                            {% include 'components/management_actions.html' with record_type="actor" only %}
+
+                        {% endif %}
 
                         {% if query %}
 

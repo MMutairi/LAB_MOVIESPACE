@@ -167,7 +167,11 @@
 
                     <div class="actor-hero-actions">
 
-                        {% include 'components/management_actions.html' with record_type="actor" record_id=actor.pk only %}
+                        {% if user.is_superuser %}
+
+                            {% include 'components/management_actions.html' with record_type="actor" record_id=actor.pk only %}
+
+                        {% endif %}
 
                         {% if filmography %}
 

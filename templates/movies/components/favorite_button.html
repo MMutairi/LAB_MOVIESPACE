@@ -1,0 +1,54 @@
+{% if user.is_authenticated %}
+
+    <form method="POST"
+          action="{% url 'movies:update_favorite' movie.pk %}"
+          class="favorite-form">
+
+        {% csrf_token %}
+
+        {% if is_favorite %}
+
+            <input type="hidden"
+                   name="action"
+                   value="remove">
+
+            <button type="submit"
+                    class="favorite-btn is-favorite">
+
+                <i class="bi bi-heart-fill"></i>
+
+                Remove Favorite
+
+            </button>
+
+        {% else %}
+
+            <input type="hidden"
+                   name="action"
+                   value="add">
+
+            <button type="submit"
+                    class="favorite-btn">
+
+                <i class="bi bi-heart"></i>
+
+                Add to Favorites
+
+            </button>
+
+        {% endif %}
+
+    </form>
+
+{% else %}
+
+    <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}"
+       class="favorite-btn">
+
+        <i class="bi bi-heart"></i>
+
+        Add to Favorites
+
+    </a>
+
+{% endif %}

@@ -1,16 +1,36 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
-from django.core.paginator import Paginator
-from django.db.models import Avg, Count, Exists, F, OuterRef, Q
+from django.db.models import (
+    Count,
+    Exists,
+    F,
+    OuterRef,
+    Q,
+    prefetch_related_objects,
+)
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_GET, require_http_methods
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.accounts.models import Profile
+from apps.accounts.permissions import (
+    can_access_movie,
+    filter_movies_by_age,
+    get_allowed_age_ratings,
+)
+from apps.core.pagination import paginate_queryset
 from .forms import ReviewForm
 from .models import Category, Movie
+from .querysets import (
+    with_movie_cards,
+    with_movie_ratings,
+)
 from .utils import get_trailer_data
 
 
+@never_cache
 @require_GET
 def movie_list(request):
 
@@ -29,14 +49,13 @@ def movie_list(request):
     )
 
 
-    movies = Movie.objects.prefetch_related(
-        "categories",
-    ).annotate(
-        average_score=Avg("reviews__score"),
-        review_count=Count(
-            "reviews",
-            distinct=True,
-        ),
+    available_movies = filter_movies_by_age(
+        Movie.objects.all(),
+        request.user,
+    )
+
+    movies = with_movie_cards(
+        available_movies
     )
 
 
@@ -49,14 +68,16 @@ def movie_list(request):
         )
 
     if selected_categories:
-        category_filter = Q()
-
-        for category in selected_categories:
-            category_filter |= Q(
-                categories__slug=category
+        category_matches = (
+            Movie.categories.through.objects.filter(
+                movie_id=OuterRef("pk"),
+                category__slug__in=selected_categories,
             )
+        )
 
-        filters &= category_filter
+        movies = movies.filter(
+            Exists(category_matches)
+        )
 
     if selected_age_rating in Movie.AgeRating.values:
         filters &= Q(
@@ -69,9 +90,7 @@ def movie_list(request):
                 release_year=int(selected_year)
             )
 
-    movies = movies.filter(
-        filters
-    ).distinct()
+    movies = movies.filter(filters)
 
 
     sorting_options = {
@@ -129,7 +148,7 @@ def movie_list(request):
 
     categories = Category.objects.all()
 
-    release_years = Movie.objects.order_by(
+    release_years = available_movies.order_by(
         "-release_year",
     ).values_list(
         "release_year",
@@ -137,16 +156,10 @@ def movie_list(request):
     ).distinct()
 
 
-    paginator = Paginator(movies, 12)
-
-    page_obj = paginator.get_page(
-        request.GET.get("page")
-    )
-
-    page_range = paginator.get_elided_page_range(
-        number=page_obj.number,
-        on_each_side=1,
-        on_ends=1,
+    page_obj, page_range = paginate_queryset(
+        request,
+        movies,
+        per_page=12,
     )
 
 
@@ -158,13 +171,19 @@ def movie_list(request):
 
         "page_range": page_range,
 
-        "total_results": paginator.count,
+        "total_results": page_obj.paginator.count,
 
-        "total_movies": Movie.objects.count(),
+        "total_movies": available_movies.count(),
 
         "categories": categories,
 
-        "age_ratings": Movie.AgeRating.choices,
+        "age_ratings": [
+            (value, label)
+            for value, label in Movie.AgeRating.choices
+            if value in get_allowed_age_ratings(
+                request.user
+            )
+        ],
 
         "release_years": release_years,
 
@@ -187,23 +206,23 @@ def movie_list(request):
     )
 
 
+@never_cache
 @require_http_methods(["GET", "POST"])
 def movie_detail(request, pk):
 
     movie = get_object_or_404(
-        Movie.objects.prefetch_related(
-            "categories",
-            "gallery_images",
-            "cast_members__actor",
-        ).annotate(
-            average_score=Avg("reviews__score"),
-            review_count=Count(
-                "reviews",
-                distinct=True,
-            ),
+        with_movie_ratings(
+            Movie.objects.all()
         ),
         pk=pk,
     )
+
+    if not can_access_movie(request.user, movie):
+        return render(
+            request,
+            "movies/age_restricted.html",
+            status=403,
+        )
 
     if request.method == "POST":
 
@@ -252,6 +271,12 @@ def movie_detail(request, pk):
 
         review_form = ReviewForm()
 
+    prefetch_related_objects(
+        [movie],
+        "categories",
+        "gallery_images",
+    )
+
     cast_members = movie.cast_members.select_related(
         "actor",
     )
@@ -269,8 +294,9 @@ def movie_detail(request, pk):
     gallery_images = movie.gallery_images.all()
 
     reviews = movie.reviews.select_related(
-        "user",
         "movie",
+        "user",
+        "user__profile",
     )
 
     rating_counts = dict(
@@ -298,10 +324,10 @@ def movie_detail(request, pk):
             "percentage": round(percentage, 2),
         })
 
-    category_ids = movie.categories.values_list(
-        "pk",
-        flat=True,
-    )
+    category_ids = [
+        category.pk
+        for category in movie.categories.all()
+    ]
 
     category_matches = (
         Movie.categories.through.objects.filter(
@@ -310,26 +336,34 @@ def movie_detail(request, pk):
         )
     )
 
-    related_movies = (
-        Movie.objects
+    related_movies = with_movie_cards(
+        filter_movies_by_age(
+            Movie.objects.all(),
+            request.user,
+        )
         .exclude(pk=movie.pk)
         .filter(Exists(category_matches))
-        .prefetch_related("categories")
-        .annotate(
-            average_score=Avg("reviews__score"),
-            review_count=Count(
-                "reviews",
-                distinct=True,
-            ),
-        )
-        .order_by(
-            "-release_year",
-            "title",
-            "pk",
-        )[:4]
-    )
+    ).order_by(
+        "-release_year",
+        "title",
+        "pk",
+    )[:4]
 
     trailer = get_trailer_data(movie.trailer_url)
+
+    is_favorite = False
+    if request.user.is_authenticated:
+        profile = getattr(
+            request.user,
+            "profile",
+            None,
+        )
+        if profile is not None:
+            is_favorite = (
+                profile.favorite_movies.filter(
+                    pk=movie.pk,
+                ).exists()
+            )
 
     context = {
         "movie": movie,
@@ -341,10 +375,51 @@ def movie_detail(request, pk):
         "related_movies": related_movies,
         "trailer": trailer,
         "movie_awards": movie_awards,
+        "is_favorite": is_favorite,
     }
 
     return render(
         request,
         "movies/movie_detail.html",
         context,
+    )
+
+
+@login_required
+@require_POST
+def update_favorite(request, pk):
+    movie = get_object_or_404(
+        Movie,
+        pk=pk,
+    )
+    profile = get_object_or_404(
+        Profile,
+        user=request.user,
+    )
+    action = request.POST.get("action")
+    if action == "add":
+        if not can_access_movie(
+            request.user,
+            movie,
+        ):
+            return render(
+                request,
+                "movies/age_restricted.html",
+                status=403,
+            )
+        profile.favorite_movies.add(movie)
+        messages.success(
+            request,
+            f"{movie.title} added to your favorites.",
+        )
+    elif action == "remove":
+        profile.favorite_movies.remove(movie)
+        messages.success(
+            request,
+            f"{movie.title} removed from your favorites.",
+        )
+
+    return redirect(
+        "movies:movie_detail",
+        pk=movie.pk,
     )

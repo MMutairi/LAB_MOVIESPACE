@@ -1,29 +1,60 @@
 {% url 'movies:movie_detail' review.movie.pk as movie_detail_url %}
 
+{% with reviewer_profile=review.public_reviewer_profile %}
+
 <article class="review-card">
 
     <!-- Review Header -->
 
     <div class="review-card-header">
 
-        <div class="review-card-avatar">
+        {% if reviewer_profile %}
 
-            <i class="bi bi-person-fill"></i>
+            <a href="{% url 'accounts:user_profile' review.user_id %}"
+               class="review-card-avatar review-profile-link"
+               aria-label="View {{ review.reviewer_name }} profile">
 
-        </div>
+                {% include 'components/user_avatar.html' with avatar_profile=reviewer_profile only %}
+
+            </a>
+
+        {% else %}
+
+            <div class="review-card-avatar">
+
+                {% include 'components/user_avatar.html' with avatar_profile=None only %}
+
+            </div>
+
+        {% endif %}
 
         <div class="review-card-user">
 
             <h3 class="review-card-username">
 
-                {{ review.reviewer_name }}
+                {% if reviewer_profile %}
+
+                    <a href="{% url 'accounts:user_profile' review.user_id %}"
+                       class="review-profile-link">
+
+                        {{ review.reviewer_name }}
+
+                    </a>
+
+                {% else %}
+
+                    {{ review.reviewer_name }}
+
+                {% endif %}
 
             </h3>
 
             {% if not review.user_id and review.text|slice:":12" == "Demo review:" %}
 
                 <span class="small text-muted">
+
                     Sample Review
+
                 </span>
 
             {% endif %}
@@ -46,11 +77,9 @@
 
     </div>
 
-
     <!-- Star Rating -->
 
     {% include 'components/rating_stars.html' with score=review.score only %}
-
 
     <!-- Review Content -->
 
@@ -60,15 +89,30 @@
            aria-hidden="true"></i>
 
         <p>
-            {% if review.text|slice:":12" == "Demo review:" %}
+
+            {% if review.user_id and not reviewer_profile and not show_private_review %}
+
+                <span class="text-muted">
+
+                    <i class="bi bi-lock me-1"></i>
+
+                    This member's written review is private.
+
+                </span>
+
+            {% elif not review.user_id and review.text|slice:":12" == "Demo review:" %}
+
                 {{ review.text|slice:"12:" }}
+
             {% else %}
+
                 {{ review.text }}
+
             {% endif %}
+
         </p>
 
     </div>
-
 
     <!-- Movie Information -->
 
@@ -78,15 +122,12 @@
 
             {% if movie_detail_url %}
 
-                <a
-                    href="{{ movie_detail_url }}"
-                    class="review-card-movie">
+                <a href="{{ movie_detail_url }}"
+                   class="review-card-movie">
 
                     <i class="bi bi-film"></i>
 
-                    <span>
-                        {{ review.movie.title }}
-                    </span>
+                    <span>{{ review.movie.title }}</span>
 
                     <i class="bi bi-arrow-right"></i>
 
@@ -98,9 +139,7 @@
 
                     <i class="bi bi-film"></i>
 
-                    <span>
-                        {{ review.movie.title }}
-                    </span>
+                    <span>{{ review.movie.title }}</span>
 
                 </div>
 
@@ -111,3 +150,5 @@
     {% endif %}
 
 </article>
+
+{% endwith %}

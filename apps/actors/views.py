@@ -1,37 +1,17 @@
-from django.core.paginator import Paginator
-from django.db.models import Avg, Count, Exists, OuterRef, Q
+from django.db.models import Exists, OuterRef, Q
 from django.shortcuts import get_object_or_404, render
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
+from apps.accounts.permissions import filter_movies_by_age
+from apps.core.pagination import paginate_queryset
 from apps.movies.models import Movie
+from apps.movies.querysets import with_movie_cards
 
 from .models import Actor, Award
+from .querysets import with_actor_statistics
 
-
-def get_actors_queryset():
-
-    return Actor.objects.annotate(
-
-        movie_count=Count(
-            "movies",
-            distinct=True,
-        ),
-
-        award_wins=Count(
-            "awards",
-            filter=Q(
-                awards__result=Award.Result.WON,
-            ),
-            distinct=True,
-        ),
-
-        nomination_count=Count(
-            "awards",
-            distinct=True,
-        ),
-
-    )
-
+@never_cache
 @require_GET
 def actor_list(request):
 
@@ -53,7 +33,9 @@ def actor_list(request):
         "sort", "name_asc"
     )
 
-    actors = get_actors_queryset()
+    actors = with_actor_statistics(
+        Actor.objects.all()
+    )
 
     filters = Q()
 
@@ -140,16 +122,10 @@ def actor_list(request):
         .distinct()
     )
 
-    paginator = Paginator(actors, 12)
-
-    page_obj = paginator.get_page(
-        request.GET.get("page")
-    )
-
-    page_range = paginator.get_elided_page_range(
-        number=page_obj.number,
-        on_each_side=1,
-        on_ends=1,
+    page_obj, page_range = paginate_queryset(
+        request,
+        actors,
+        per_page=12,
     )
 
     context = {
@@ -160,7 +136,7 @@ def actor_list(request):
 
         "page_range": page_range,
 
-        "total_results": paginator.count,
+        "total_results": page_obj.paginator.count,
 
         "total_actors": Actor.objects.count(),
 
@@ -187,12 +163,20 @@ def actor_list(request):
         "actors/actor_list.html",
         context,
     )
+@never_cache
 @require_GET
 def actor_detail(request, pk):
 
     actor = get_object_or_404(
-        get_actors_queryset(),
+        with_actor_statistics(
+            Actor.objects.all()
+        ),
         pk=pk,
+    )
+
+    available_movies = filter_movies_by_age(
+        Movie.objects.all(),
+        request.user,
     )
 
     cast_matches = Movie.cast.through.objects.filter(
@@ -200,25 +184,19 @@ def actor_detail(request, pk):
         actor_id=actor.pk,
     )
 
-    movies = (
-        Movie.objects
-        .filter(Exists(cast_matches))
-        .prefetch_related("categories")
-        .annotate(
-            average_score=Avg("reviews__score"),
-            review_count=Count(
-                "reviews",
-                distinct=True,
-            ),
+    movies = with_movie_cards(
+        available_movies.filter(
+            Exists(cast_matches)
         )
-        .order_by(
-            "-release_year",
-            "title",
-            "pk",
-        )
+    ).order_by(
+        "-release_year",
+        "title",
+        "pk",
     )
 
-    cast_roles = actor.cast_roles.order_by(
+    cast_roles = actor.cast_roles.filter(
+        movie__in=available_movies,
+    ).order_by(
         "movie_id",
         "character_name",
         "pk",
@@ -250,7 +228,10 @@ def actor_detail(request, pk):
 
         })
 
-    awards = actor.awards.select_related(
+    awards = actor.awards.filter(
+        Q(movie__isnull=True)
+        | Q(movie__in=available_movies)
+    ).select_related(
         "movie",
         "actor",
     ).order_by(

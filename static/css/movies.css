@@ -830,3 +830,64 @@
     width: 100%;
     height: 100%;
 }
+
+/* ==========================================
+   FAVORITE MOVIES
+   ========================================== */
+
+.favorite-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.favorite-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 22px;
+
+    background: transparent;
+    color: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: var(--transition-normal);
+}
+
+.favorite-btn i {
+    font-size: 1.15rem;
+}
+
+.favorite-btn:hover {
+    color: #e05262;
+    border-color: #e05262;
+    background: rgba(224, 82, 98, 0.1);
+}
+
+.favorite-btn.is-favorite {
+    color: #e05262;
+    border-color: #e05262;
+    background: rgba(224, 82, 98, 0.1);
+}
+
+.favorite-btn.is-favorite:hover {
+    background: rgba(224, 82, 98, 0.2);
+}
+
+@media (max-width: 575.98px) {
+
+    .favorite-form,
+    .favorite-btn {
+        width: 100%;
+    }
+
+}

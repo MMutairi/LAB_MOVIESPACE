@@ -1,0 +1,15 @@
+{% load static %}
+
+{% if avatar_profile.avatar %}
+
+    <img src="{{ avatar_profile.avatar.url }}"
+         alt="Profile picture"
+         loading="lazy">
+
+{% else %}
+
+    <img src="{% static 'images/accounts/default_avatar.svg' %}"
+         alt="Default profile picture"
+         loading="lazy">
+
+{% endif %}

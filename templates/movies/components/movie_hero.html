@@ -152,7 +152,13 @@
 
                         <div class="movie-hero-actions">
 
-                            {% include 'components/management_actions.html' with record_type="movie" record_id=movie.pk only %}
+                            {% if user.is_superuser %}
+
+                                {% include 'components/management_actions.html' with record_type="movie" record_id=movie.pk only %}
+
+                            {% endif %}
+
+                            {% include 'movies/components/favorite_button.html' %}
 
                             {% if trailer %}
 

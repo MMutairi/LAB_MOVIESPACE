@@ -1,0 +1,109 @@
+<div id="favorites"
+     class="profile-panel">
+
+    <div class="d-flex align-items-center
+                justify-content-between mb-4">
+
+        <h3 class="mb-0">
+
+            <i class="bi bi-heart-fill me-2"></i>
+
+            Favorite Movies
+
+        </h3>
+
+        <span class="badge text-bg-secondary">
+
+            {{ statistics.total_favorites }}
+
+        </span>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for movie in favorite_movies %}
+
+            <div class="col-sm-6 col-lg-4">
+
+                {% include 'components/movie_card.html' with movie=movie only %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12 text-center py-5">
+
+                <i class="bi bi-heart
+                          display-4 text-muted"></i>
+
+                <h4 class="mt-3">
+
+                    No Favorite Movies Yet
+
+                </h4>
+
+                {% if is_owner %}
+
+                    <p class="text-muted">
+
+                        Explore movies and add your
+                        favorites to your collection.
+
+                    </p>
+
+                    <a href="{% url 'movies:movie_list' %}"
+                       class="btn btn-gold">
+
+                        Explore Movies
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if favorite_page.has_other_pages %}
+
+        <div class="d-flex justify-content-center
+                    align-items-center gap-3 mt-4">
+
+            {% if favorite_page.has_previous %}
+
+                <a href="?favorites_page={{ favorite_page.previous_page_number }}#favorites"
+                   class="btn btn-outline-gold">
+
+                    Previous
+
+                </a>
+
+            {% endif %}
+
+            <span class="text-muted">
+
+                {{ favorite_page.number }}
+                /
+                {{ favorite_page.paginator.num_pages }}
+
+            </span>
+
+            {% if favorite_page.has_next %}
+
+                <a href="?favorites_page={{ favorite_page.next_page_number }}#favorites"
+                   class="btn btn-outline-gold">
+
+                    Next
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</div>

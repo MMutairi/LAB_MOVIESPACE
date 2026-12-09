@@ -99,7 +99,19 @@ class Actor(models.Model):
         return self.name
 
     class Meta:
-        ordering = ["name", "id"]  # noqa: RUF012
+        ordering = [
+            "name",
+            "id",
+        ]
+        indexes = [
+            models.Index(
+                fields=[
+                    "name",
+                    "id",
+                ],
+                name="actor_name_order_idx",
+            ),
+        ]
 
 
 class Award(models.Model):

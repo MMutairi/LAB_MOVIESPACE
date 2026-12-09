@@ -1,0 +1,61 @@
+{% load static %}
+
+
+<div class="profile-cover">
+
+    {% if profile.cover_image %}
+
+        <img src="{{ profile.cover_image.url }}"
+             alt="Profile cover">
+
+    {% else %}
+
+        <img src="{% static 'images/accounts/default_cover.svg' %}"
+             alt="MovieSpace default cover">
+
+    {% endif %}
+
+</div>
+
+
+<div class="profile-header">
+
+    <div class="profile-avatar">
+
+        {% include 'components/user_avatar.html' with avatar_profile=profile only %}
+
+    </div>
+
+    <div class="profile-identity">
+
+        <h1>
+            {{ profile_user.get_full_name|default:profile_user.username }}
+        </h1>
+
+        <p>@{{ profile_user.username }}</p>
+
+        <small>
+
+            <i class="bi bi-calendar3 me-1"></i>
+
+            Member since
+            {{ profile_user.date_joined|date:"F Y" }}
+
+        </small>
+
+    </div>
+
+    {% if is_owner %}
+
+        <a href="{% url 'accounts:edit_profile' %}"
+           class="btn btn-gold">
+
+            <i class="bi bi-pencil-square me-2"></i>
+
+            Edit Profile
+
+        </a>
+
+    {% endif %}
+
+</div>

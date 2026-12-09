@@ -2791,3 +2791,109 @@ a.pagination-link:focus-visible {
 .navbar-actions .theme-toggle {
     flex-shrink: 0;
 }
+/* ==========================================
+   AGE RESTRICTED CONTENT
+   ========================================== */
+
+.age-restricted-card {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: clamp(25px, 5vw, 50px);
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.age-restricted-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 3rem;
+}
+
+.age-restricted-card h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: 20px;
+}
+
+.age-restricted-card p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+/* ==========================================
+   REVIEWER PROFILE LINKS
+   ========================================== */
+
+.review-card-avatar {
+    overflow: hidden;
+}
+
+.review-card-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.review-profile-link {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.review-card-username {
+    overflow-wrap: anywhere;
+}
+
+.review-profile-link:hover {
+    color: var(--primary);
+}
+
+a.review-card-avatar:hover {
+    box-shadow: 0 0 0 2px var(--primary);
+}
+/* ==========================================
+   NAVBAR PROFILE
+   ========================================== */
+
+.navbar-user {
+    text-decoration: none;
+    color: var(--text-main);
+    transition: var(--transition-fast);
+}
+
+.navbar-user:hover {
+    color: var(--primary);
+}
+
+.navbar-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+
+    overflow: hidden;
+}
+
+.navbar-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.navbar-user:hover .navbar-avatar {
+    box-shadow: 0 0 12px
+        rgba(212, 175, 55, 0.25);
+}

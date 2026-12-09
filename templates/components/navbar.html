@@ -64,23 +64,30 @@
 
                 {% if user.is_authenticated %}
 
-                    <div class="navbar-user">
+                    <a href="{% url 'accounts:my_profile' %}"
+                       class="navbar-user"
+                       title="My Profile">
+
+                        <div class="navbar-avatar">
+
+                            {% include 'components/user_avatar.html' with avatar_profile=user.profile only %}
+
+                        </div>
+
+                        <span class="navbar-username">
+
+                            {{ user.first_name|default:user.username }}
+
+                        </span>
 
                         {% if user.is_superuser %}
 
-                            <i class="bi bi-shield-check"></i>
-
-                        {% else %}
-
-                            <i class="bi bi-person-circle"></i>
+                            <i class="bi bi-shield-check"
+                               title="Administrator"></i>
 
                         {% endif %}
 
-                        <span class="navbar-username">
-                            {{ user.first_name|default:user.username }}
-                        </span>
-
-                    </div>
+                    </a>
 
                     <form method="POST"
                           action="{% url 'accounts:logout' %}"

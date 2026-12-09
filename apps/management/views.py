@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.db.models import Avg, Count, Exists, OuterRef, Q
+from django.db.models import Count, Exists, OuterRef, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.template.loader import render_to_string
@@ -9,7 +9,9 @@ from django.views.decorators.http import (
     require_http_methods,
 )
 
+from apps.actors.querysets import with_actor_statistics
 from apps.movies.models import Movie, MovieImage, Review
+from apps.movies.querysets import with_movie_cards
 from apps.movies.forms import (
     MovieForm,
     CastFormSet,
@@ -25,35 +27,21 @@ def dashboard(request):
 
     query = request.GET.get("q", "").strip()
 
-    movies = Movie.objects.prefetch_related(
-        "categories",
+    movies = with_movie_cards(
+        Movie.objects.all()
     ).annotate(
-        average_score=Avg("reviews__score"),
-        review_count=Count(
-            "reviews",
-            distinct=True,
-        ),
         gallery_count=Count(
             "gallery_images",
             distinct=True,
         ),
     ).order_by("-release_year", "title")
 
-    actors = Actor.objects.annotate(
-        movie_count=Count(
-            "movies",
-            distinct=True,
-        ),
-        award_wins=Count(
-            "awards",
-            filter=Q(awards__result=Award.Result.WON),
-            distinct=True,
-        ),
-        nomination_count=Count(
-            "awards",
-            distinct=True,
-        ),
-    ).order_by("-award_wins", "name")
+    actors = with_actor_statistics(
+        Actor.objects.all()
+    ).order_by(
+        "-award_wins",
+        "name",
+    )
 
     awards = Award.objects.select_related(
         "actor",

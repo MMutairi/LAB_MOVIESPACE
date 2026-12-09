@@ -19,4 +19,9 @@ urlpatterns = [
         name="movie_detail",
     ),
 
+    path(
+        "<int:pk>/favorite/",
+        views.update_favorite,
+        name="update_favorite",
+    ),
 ]

@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ profile_user.username }} | MovieSpace
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/profile.css' %}">
+
+<link rel="stylesheet"
+      href="{% static 'css/reviews.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+
+    <div class="container">
+
+
+        {% include 'accounts/components/profile_header.html' %}
+
+
+        <div class="profile-panel">
+
+            <h3>About Me</h3>
+
+            <p>
+                {{ profile.bio|default:"No biography added yet." }}
+            </p>
+
+            {% if profile.website %}
+
+                <a href="{{ profile.website }}"
+                   target="_blank"
+                   rel="noopener noreferrer nofollow">
+
+                    <i class="bi bi-globe me-2"></i>
+
+                    {{ profile.website }}
+
+                </a>
+
+            {% endif %}
+
+            <h4 class="mt-4">Favorite Genres</h4>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                {% for genre in favorite_genres %}
+
+                    <span class="profile-genre">
+
+                        {{ genre.name }}
+
+                    </span>
+
+                {% empty %}
+
+                    <p>No favorite genres selected.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        {% include 'accounts/components/profile_statistics.html' %}
+
+
+        {% if is_owner %}
+
+            <div class="profile-panel">
+
+                <h3>
+
+                    <i class="bi bi-lock me-2"></i>
+
+                    Private Information
+
+                </h3>
+
+                <p class="text-muted">
+                    Only you can see this information.
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ profile_user.email }}
+                </p>
+
+                <p>
+                    <strong>Date of Birth:</strong>
+                    {{ profile.date_of_birth|date:"F j, Y"|default:"Not provided" }}
+                </p>
+
+                <p>
+                    <strong>Gender:</strong>
+                    {{ profile.get_gender_display|default:"Not provided" }}
+                </p>
+
+                <hr class="my-4">
+
+                <h4 class="mb-3">
+
+                    <i class="bi bi-shield-lock me-2"></i>
+
+                    Account Security
+
+                </h4>
+
+                <p class="text-muted">
+
+                    Update your password to keep your
+                    MovieSpace account secure.
+
+                </p>
+
+                <a href="{% url 'accounts:change_password' %}"
+                   class="btn btn-outline-gold">
+
+                    <i class="bi bi-key me-2"></i>
+
+                    Change Password
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+        {% include 'accounts/components/profile_favorites.html' %}
+
+
+        <div class="profile-panel">
+
+            <h3>
+
+                <i class="bi bi-chat-square-text me-2"></i>
+
+                Recent Reviews
+
+            </h3>
+
+            <div class="row g-4">
+
+                {% for review in reviews %}
+
+                    <div class="col-md-6">
+
+                        {% include 'components/review_card.html' with review=review show_movie=True show_private_review=is_owner only %}
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No available reviews yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -33,6 +33,26 @@
 
 
         {% include 'movies/components/movie_hero.html' %}
+
+        {% if movie.age_rating == "PG" %}
+
+            <div class="container mt-4">
+
+                <div class="alert alert-warning">
+
+                    <i class="bi bi-info-circle me-2"></i>
+
+                    <strong>Parental Guidance:</strong>
+
+                    Some content may not be suitable
+                    for younger viewers.
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
         {% include 'movies/components/movie_overview.html' %}
         {% include 'movies/components/movie_trailer.html' %}
         {% include 'movies/components/movie_cast.html' %}
