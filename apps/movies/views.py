@@ -15,11 +15,6 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from apps.accounts.models import Profile
-from apps.accounts.permissions import (
-    can_access_movie,
-    filter_movies_by_age,
-    get_allowed_age_ratings,
-)
 from apps.core.pagination import paginate_queryset
 from .forms import ReviewForm
 from .models import Category, Movie
@@ -49,10 +44,7 @@ def movie_list(request):
     )
 
 
-    available_movies = filter_movies_by_age(
-        Movie.objects.all(),
-        request.user,
-    )
+    available_movies = Movie.objects.all()
 
     movies = with_movie_cards(
         available_movies
@@ -177,13 +169,7 @@ def movie_list(request):
 
         "categories": categories,
 
-        "age_ratings": [
-            (value, label)
-            for value, label in Movie.AgeRating.choices
-            if value in get_allowed_age_ratings(
-                request.user
-            )
-        ],
+        "age_ratings": Movie.AgeRating.choices,
 
         "release_years": release_years,
 
@@ -216,13 +202,6 @@ def movie_detail(request, pk):
         ),
         pk=pk,
     )
-
-    if not can_access_movie(request.user, movie):
-        return render(
-            request,
-            "movies/age_restricted.html",
-            status=403,
-        )
 
     if request.method == "POST":
 
@@ -337,11 +316,7 @@ def movie_detail(request, pk):
     )
 
     related_movies = with_movie_cards(
-        filter_movies_by_age(
-            Movie.objects.all(),
-            request.user,
-        )
-        .exclude(pk=movie.pk)
+        Movie.objects.exclude(pk=movie.pk)
         .filter(Exists(category_matches))
     ).order_by(
         "-release_year",
@@ -398,15 +373,6 @@ def update_favorite(request, pk):
     )
     action = request.POST.get("action")
     if action == "add":
-        if not can_access_movie(
-            request.user,
-            movie,
-        ):
-            return render(
-                request,
-                "movies/age_restricted.html",
-                status=403,
-            )
         profile.favorite_movies.add(movie)
         messages.success(
             request,

@@ -3,7 +3,6 @@ from django.shortcuts import get_object_or_404, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
-from apps.accounts.permissions import filter_movies_by_age
 from apps.core.pagination import paginate_queryset
 from apps.movies.models import Movie
 from apps.movies.querysets import with_movie_cards
@@ -174,10 +173,7 @@ def actor_detail(request, pk):
         pk=pk,
     )
 
-    available_movies = filter_movies_by_age(
-        Movie.objects.all(),
-        request.user,
-    )
+    available_movies = Movie.objects.all()
 
     cast_matches = Movie.cast.through.objects.filter(
         movie_id=OuterRef("pk"),

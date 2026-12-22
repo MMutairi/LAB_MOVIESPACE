@@ -6,7 +6,6 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from apps.accounts.models import Profile
-from apps.accounts.permissions import can_access_movie
 from apps.actors.models import Actor
 from apps.movies.models import Movie, MovieImage
 
@@ -20,55 +19,21 @@ IMAGE_TYPES = {
 }
 
 
-def get_movie_file(request, path):
-
-    is_admin = (
-        request.user.is_authenticated
-        and request.user.is_active
-        and request.user.is_superuser
-    )
-
+def get_movie_file(path):
     if path.startswith("movies/posters/"):
-
-        movies = list(
-            Movie.objects.filter(
-                featured_image=path,
-            )
-        )
-
-        if not movies:
+        movie = Movie.objects.filter(
+            featured_image=path,
+        ).first()
+        if movie is None:
             raise Http404()
-
-        if not is_admin and not all(
-            can_access_movie(request.user, movie)
-            for movie in movies
-        ):
-            raise Http404()
-
-        return movies[0].featured_image
-
+        return movie.featured_image
     if path.startswith("movies/gallery/"):
-
-        images = list(
-            MovieImage.objects.filter(
-                image=path,
-            ).select_related("movie")
-        )
-
-        if not images:
+        image = MovieImage.objects.filter(
+            image=path,
+        ).first()
+        if image is None:
             raise Http404()
-
-        if not is_admin and not all(
-            can_access_movie(
-                request.user,
-                image.movie,
-            )
-            for image in images
-        ):
-            raise Http404()
-
-        return images[0].image
-
+        return image.image
     raise Http404()
 
 
@@ -123,10 +88,7 @@ def protected_media(request, path):
 
     if path.startswith("movies/"):
 
-        file_field = get_movie_file(
-            request,
-            path,
-        )
+        file_field = get_movie_file(path)
 
     elif path.startswith("users/"):
 

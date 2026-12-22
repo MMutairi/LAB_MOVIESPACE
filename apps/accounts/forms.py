@@ -57,13 +57,13 @@ class RegisterForm(
     )
 
     date_of_birth = forms.DateField(
-        required=True,
+        required=False,
         validators=[validate_date_of_birth],
         widget=forms.DateInput(
             format="%Y-%m-%d",
             attrs={"type": "date"},
         ),
-        help_text="You must be at least 6 years old.",
+        help_text="Optional. Used to determine profile visibility.",
     )
 
     class Meta:
@@ -202,7 +202,10 @@ class ProfileUpdateForm(
 
         birth_field = self.fields["date_of_birth"]
 
-        birth_field.required = True
+        birth_field.required = False
+        birth_field.help_text = (
+            "Optional. Profiles with no date of birth remain private."
+        )
 
         birth_field.widget.attrs[
             "max"

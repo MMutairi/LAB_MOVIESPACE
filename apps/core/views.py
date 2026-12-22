@@ -4,7 +4,6 @@ from django.views.decorators.http import require_GET
 
 from apps.actors.models import Actor, Award
 from apps.actors.querysets import with_actor_statistics
-from apps.accounts.permissions import filter_movies_by_age
 from apps.movies.models import Movie, Review
 from apps.movies.querysets import with_movie_cards
 
@@ -13,10 +12,7 @@ from apps.movies.querysets import with_movie_cards
 @require_GET
 def home(request):
 
-    available_movies = filter_movies_by_age(
-        Movie.objects.all(),
-        request.user,
-    )
+    available_movies = Movie.objects.all()
 
     movies = with_movie_cards(
         available_movies

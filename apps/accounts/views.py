@@ -27,7 +27,6 @@ from .forms import (
     UserPasswordChangeForm,
 )
 from .models import Profile
-from .permissions import get_allowed_age_ratings
 
 
 @require_http_methods(["GET", "POST"])
@@ -134,22 +133,14 @@ def render_profile(request, profile):
                 "Profile not available."
             )
 
-    allowed_ratings = get_allowed_age_ratings(
-        request.user
-    )
-
-    reviews = profile_user.reviews.filter(
-        movie__age_rating__in=allowed_ratings
-    ).select_related(
+    reviews = profile_user.reviews.select_related(
         "movie",
         "user",
         "user__profile",
     )
 
     favorite_movies = with_movie_cards(
-        profile.favorite_movies.filter(
-            age_rating__in=allowed_ratings,
-        )
+        profile.favorite_movies.all()
     )
 
     statistics = reviews.aggregate(
